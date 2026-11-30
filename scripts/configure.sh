@@ -8,3 +8,13 @@ wp() { docker compose run --rm -T wpcli wp "$@"; }
 
 wp plugin install polylang --activate
 wp eval-file - < scripts/setup-languages.php
+
+# Налаштування магазину: Україна, гривня, оплата при отриманні.
+wp option update woocommerce_default_country "UA"
+wp option update woocommerce_currency "UAH"
+wp option update woocommerce_currency_pos "right_space"
+wp option update woocommerce_price_thousand_sep " "
+wp option update woocommerce_price_decimal_sep ","
+wp option update woocommerce_allowed_countries "specific"
+wp option update woocommerce_specific_allowed_countries '["UA"]' --format=json
+wp eval '$s = (array) get_option( "woocommerce_cod_settings", array() ); $s["enabled"] = "yes"; $s["title"] = $s["title"] ?? "Оплата при отриманні"; update_option( "woocommerce_cod_settings", $s );'
