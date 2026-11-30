@@ -1,0 +1,2 @@
+Onest is licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Source: Google Fonts (https://fonts.google.com/specimen/Onest). Files are self-hosted in this theme.

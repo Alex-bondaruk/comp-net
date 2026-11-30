@@ -1,15 +1,48 @@
-/* Дизайн-токени: бренд змінюється тут. */
+/* Onest: змінний шрифт 400–800, self-hosted. Ліцензія: assets/fonts/OFL.txt */
+@font-face {
+	font-family: Onest;
+	font-style: normal;
+	font-weight: 400 800;
+	font-display: swap;
+	src: url(../fonts/onest-cyrillic-ext.woff2) format("woff2");
+	unicode-range: u+0460-052f, u+1c80-1c8a, u+20b4, u+2de0-2dff, u+a640-a69f, u+fe2e-fe2f;
+}
+
+@font-face {
+	font-family: Onest;
+	font-style: normal;
+	font-weight: 400 800;
+	font-display: swap;
+	src: url(../fonts/onest-cyrillic.woff2) format("woff2");
+	unicode-range: u+0301, u+0400-045f, u+0490-0491, u+04b0-04b1, u+2116;
+}
+
+@font-face {
+	font-family: Onest;
+	font-style: normal;
+	font-weight: 400 800;
+	font-display: swap;
+	src: url(../fonts/onest-latin.woff2) format("woff2");
+	unicode-range: u+0000-00ff, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+0304, u+0308, u+0329, u+2000-206f, u+20ac, u+2122, u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
+}
+
+/* Дизайн-токени (джерело: Figma «Comp-Net tokens»). Бренд змінюється тут. */
 :root {
-	--cn-color-bg: #fff;
-	--cn-color-surface: #f4f6f8;
-	--cn-color-text: #1a2230;
-	--cn-color-muted: #5b6676;
-	--cn-color-primary: #1d5fd1;
-	--cn-color-primary-dark: #1649a3;
-	--cn-color-border: #dde2e8;
-	--cn-radius: 8px;
+	--cn-ground: #edf0ee;
+	--cn-surface: #fff;
+	--cn-ink: #16201b;
+	--cn-muted: #5b665f;
+	--cn-primary: #2536f0;
+	--cn-primary-dark: #1b27bf;
+	--cn-signal: #ffb020;
+	--cn-line: #c9d1cc;
+	--cn-radius-image: 2px;
+	--cn-radius-card: 4px;
+	--cn-radius-button: 6px;
+	--cn-radius-pill: 999px;
 	--cn-gap: 1.5rem;
 	--cn-container: 1200px;
+	--cn-font: onest, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 *,
@@ -20,23 +53,29 @@
 
 body {
 	margin: 0;
-	background: var(--cn-color-bg);
-	color: var(--cn-color-text);
-	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	background: var(--cn-ground);
+	color: var(--cn-ink);
+	font-family: var(--cn-font);
+	font-size: 16px;
 	line-height: 1.5;
 }
 
 a {
-	color: var(--cn-color-primary);
+	color: var(--cn-primary);
 }
 
 a:hover {
-	color: var(--cn-color-primary-dark);
+	color: var(--cn-primary-dark);
 }
 
 img {
 	max-width: 100%;
 	height: auto;
+}
+
+:focus-visible {
+	outline: 2px solid var(--cn-primary);
+	outline-offset: 2px;
 }
 
 .cn-container {
@@ -50,8 +89,8 @@ img {
 
 /* Шапка */
 .cn-header {
-	border-bottom: 1px solid var(--cn-color-border);
-	background: var(--cn-color-bg);
+	border-bottom: 1px solid var(--cn-line);
+	background: var(--cn-surface);
 }
 
 .cn-header__inner {
@@ -63,7 +102,7 @@ img {
 }
 
 .cn-header__logo {
-	color: var(--cn-color-text);
+	color: var(--cn-ink);
 	font-size: 1.5rem;
 	font-weight: 700;
 	text-decoration: none;
@@ -84,12 +123,12 @@ img {
 }
 
 .cn-menu a {
-	color: var(--cn-color-text);
+	color: var(--cn-ink);
 	text-decoration: none;
 }
 
 .cn-menu a:hover {
-	color: var(--cn-color-primary);
+	color: var(--cn-primary);
 }
 
 .cn-header__tools {
@@ -99,14 +138,14 @@ img {
 }
 
 .cn-lang a {
-	color: var(--cn-color-muted);
+	color: var(--cn-muted);
 	font-size: 0.875rem;
 	text-decoration: none;
 	text-transform: uppercase;
 }
 
 .cn-lang .current-lang a {
-	color: var(--cn-color-text);
+	color: var(--cn-ink);
 	font-weight: 700;
 }
 
@@ -121,7 +160,7 @@ img {
 	min-width: 1.5rem;
 	padding: 0 0.4rem;
 	border-radius: 999px;
-	background: var(--cn-color-primary);
+	background: var(--cn-primary);
 	color: #fff;
 	font-size: 0.8125rem;
 	text-align: center;
@@ -149,8 +188,8 @@ img {
 .cn-filter {
 	margin-bottom: var(--cn-gap);
 	padding: 1rem;
-	border: 1px solid var(--cn-color-border);
-	border-radius: var(--cn-radius);
+	border: 1px solid var(--cn-line);
+	border-radius: var(--cn-radius-card);
 }
 
 .cn-filter__title {
@@ -167,8 +206,8 @@ img {
 .cn-shop__filters-toggle {
 	margin-bottom: var(--cn-gap);
 	padding: 0.75rem 1rem;
-	border: 1px solid var(--cn-color-border);
-	border-radius: var(--cn-radius);
+	border: 1px solid var(--cn-line);
+	border-radius: var(--cn-radius-card);
 	font-weight: 700;
 	cursor: pointer;
 }
@@ -183,36 +222,36 @@ img {
 /* Узгодження стилів WooCommerce з токенами теми */
 .woocommerce ul.products li.product .price,
 .woocommerce div.product p.price {
-	color: var(--cn-color-text);
+	color: var(--cn-ink);
 	font-weight: 700;
 }
 
 .woocommerce ul.products li.product .woocommerce-loop-product__title {
-	color: var(--cn-color-text);
+	color: var(--cn-ink);
 	font-size: 1rem;
 }
 
 .woocommerce a.button,
 .woocommerce button.button {
-	border-radius: var(--cn-radius);
-	background: var(--cn-color-primary);
+	border-radius: var(--cn-radius-card);
+	background: var(--cn-primary);
 	color: #fff;
 }
 
 .woocommerce a.button:hover,
 .woocommerce button.button:hover {
-	background: var(--cn-color-primary-dark);
+	background: var(--cn-primary-dark);
 	color: #fff;
 }
 
 .woocommerce .widget_price_filter .ui-slider .ui-slider-range,
 .woocommerce .widget_price_filter .ui-slider .ui-slider-handle {
-	background: var(--cn-color-primary);
+	background: var(--cn-primary);
 }
 
 .woocommerce .woocommerce-ordering select {
 	padding: 0.4rem 0.6rem;
-	border: 1px solid var(--cn-color-border);
-	border-radius: var(--cn-radius);
-	background: var(--cn-color-bg);
+	border: 1px solid var(--cn-line);
+	border-radius: var(--cn-radius-card);
+	background: var(--cn-surface);
 }
