@@ -632,3 +632,39 @@ img {
 	color: var(--cn-muted);
 	font-size: 0.9375rem;
 }
+
+/* Підвал */
+.cn-footer {
+	margin-top: 0;
+	background: var(--cn-ink);
+	color: var(--cn-line);
+}
+
+.cn-footer__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem 2rem;
+	padding-block: 2rem;
+}
+
+.cn-footer__logo {
+	color: var(--cn-surface);
+	font-size: 1.25rem;
+	font-weight: 800;
+	text-decoration: none;
+}
+
+.cn-footer .cn-menu a {
+	color: var(--cn-line);
+}
+
+.cn-footer .cn-menu a:hover {
+	color: var(--cn-surface);
+}
+
+.cn-footer__copy {
+	margin: 0;
+	font-size: 0.8125rem;
+}
