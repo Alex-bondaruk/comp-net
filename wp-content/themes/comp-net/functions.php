@@ -40,3 +40,5 @@ function enqueue_assets(): void {
 	);
 }
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
+
+require_once __DIR__ . '/inc/woocommerce.php';

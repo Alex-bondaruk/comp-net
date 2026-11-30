@@ -126,3 +126,40 @@ img {
 	font-size: 0.8125rem;
 	text-align: center;
 }
+
+/* Магазин: колонка фільтрів + список товарів */
+.cn-shop {
+	display: grid;
+	gap: var(--cn-gap);
+	padding-block: 2rem;
+}
+
+.cn-shop__filters {
+	order: -1;
+}
+
+@media (min-width: 900px) {
+
+	.cn-shop {
+		grid-template-columns: 260px 1fr;
+		align-items: start;
+	}
+}
+
+.cn-filter {
+	margin-bottom: var(--cn-gap);
+	padding: 1rem;
+	border: 1px solid var(--cn-color-border);
+	border-radius: var(--cn-radius);
+}
+
+.cn-filter__title {
+	margin: 0 0 0.75rem;
+	font-size: 1rem;
+}
+
+.cn-filter ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
