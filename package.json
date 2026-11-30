@@ -1,0 +1,14 @@
+{
+  "name": "comp-net",
+  "private": true,
+  "description": "Інструменти фронтенд-розробки магазину comp-net",
+  "scripts": {
+    "lint:js": "wp-scripts lint-js \"wp-content/**/*.js\" --no-error-on-unmatched-pattern",
+    "lint:css": "wp-scripts lint-style \"wp-content/**/*.css\" --allow-empty-input",
+    "lint": "npm run lint:js && npm run lint:css",
+    "format": "wp-scripts format wp-content"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^37.2.0"
+  }
+}
