@@ -179,3 +179,40 @@ img {
 		display: none;
 	}
 }
+
+/* Узгодження стилів WooCommerce з токенами теми */
+.woocommerce ul.products li.product .price,
+.woocommerce div.product p.price {
+	color: var(--cn-color-text);
+	font-weight: 700;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+	color: var(--cn-color-text);
+	font-size: 1rem;
+}
+
+.woocommerce a.button,
+.woocommerce button.button {
+	border-radius: var(--cn-radius);
+	background: var(--cn-color-primary);
+	color: #fff;
+}
+
+.woocommerce a.button:hover,
+.woocommerce button.button:hover {
+	background: var(--cn-color-primary-dark);
+	color: #fff;
+}
+
+.woocommerce .widget_price_filter .ui-slider .ui-slider-range,
+.woocommerce .widget_price_filter .ui-slider .ui-slider-handle {
+	background: var(--cn-color-primary);
+}
+
+.woocommerce .woocommerce-ordering select {
+	padding: 0.4rem 0.6rem;
+	border: 1px solid var(--cn-color-border);
+	border-radius: var(--cn-radius);
+	background: var(--cn-color-bg);
+}
