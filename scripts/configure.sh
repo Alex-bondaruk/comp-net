@@ -29,3 +29,12 @@ fi
 
 # Головне меню з категорій (потребує активної теми з місцем `primary`).
 wp eval-file - < scripts/setup-menu.php
+
+# Фільтри каталогу (віджети в панелі shop-filters). Додаються один раз.
+if [ "$(wp widget list shop-filters --format=count)" = "0" ]; then
+	wp widget add woocommerce_price_filter shop-filters --title="Ціна"
+	for pair in "brand:Бренд" "cpu:Процесор" "ram:Оперативна пам'ять" "storage:Накопичувач" "screen:Діагональ"; do
+		wp widget add woocommerce_layered_nav shop-filters \
+			--title="${pair#*:}" --attribute="${pair%%:*}" --display_type=list --query_type=or
+	done
+fi

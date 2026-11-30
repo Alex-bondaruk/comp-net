@@ -163,3 +163,19 @@ img {
 	padding: 0;
 	list-style: none;
 }
+
+.cn-shop__filters-toggle {
+	margin-bottom: var(--cn-gap);
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--cn-color-border);
+	border-radius: var(--cn-radius);
+	font-weight: 700;
+	cursor: pointer;
+}
+
+@media (min-width: 900px) {
+
+	.cn-shop__filters-toggle {
+		display: none;
+	}
+}

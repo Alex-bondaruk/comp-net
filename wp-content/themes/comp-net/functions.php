@@ -38,6 +38,18 @@ function enqueue_assets(): void {
 		array(),
 		(string) filemtime( $path )
 	);
+
+	$script = get_template_directory() . '/assets/js/filters.js';
+	wp_enqueue_script(
+		'comp-net-filters',
+		get_template_directory_uri() . '/assets/js/filters.js',
+		array(),
+		(string) filemtime( $script ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
 

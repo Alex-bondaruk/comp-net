@@ -9,6 +9,7 @@ if ( ! is_shop() && ! is_product_taxonomy() ) {
 	return;
 }
 ?>
-<aside class="cn-shop__filters" aria-label="<?php esc_attr_e( 'Фільтри', 'comp-net' ); ?>">
+<details class="cn-shop__filters" open>
+	<summary class="cn-shop__filters-toggle"><?php esc_html_e( 'Фільтри', 'comp-net' ); ?></summary>
 	<?php dynamic_sidebar( 'shop-filters' ); ?>
-</aside>
+</details>
