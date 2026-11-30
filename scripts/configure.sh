@@ -21,3 +21,8 @@ wp eval '$s = (array) get_option( "woocommerce_cod_settings", array() ); $s["ena
 
 # Каталог: категорії та атрибути з плагіна comp-net-core.
 wp eval 'CompNet\Core\Catalog::seed();'
+
+# Замовлення в окремих таблицях (HPOS) замість wp_posts. Без режиму сумісності.
+if [ "$(wp option get woocommerce_custom_orders_table_enabled 2>/dev/null || true)" != "yes" ]; then
+	wp wc hpos enable
+fi
