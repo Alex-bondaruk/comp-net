@@ -38,3 +38,6 @@ if [ "$(wp widget list shop-filters --format=count)" = "0" ]; then
 			--title="${pair#*:}" --attribute="${pair%%:*}" --display_type=list --query_type=or
 	done
 fi
+
+# Сторінка магазину: українська назва (WooCommerce створює її як "Shop").
+wp post update "$(wp option get woocommerce_shop_page_id)" --post_title="Магазин"
