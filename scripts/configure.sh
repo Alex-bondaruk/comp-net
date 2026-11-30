@@ -41,3 +41,6 @@ fi
 
 # Сторінка магазину: українська назва (WooCommerce створює її як "Shop").
 wp post update "$(wp option get woocommerce_shop_page_id)" --post_title="Магазин"
+
+# Доставка: зона «Україна» (самовивіз + Нова пошта). Вартість — тимчасова.
+wp eval-file - < scripts/setup-shipping.php
