@@ -10,6 +10,7 @@
 ## Команди
 - `docker compose up -d` — запуск (спершу `cp .env.example .env`)
 - `scripts/install.sh` — перше встановлення; `scripts/configure.sh` — плагіни й мови (ідемпотентно)
+- `scripts/seed-demo.sh [--clean]` — 10 демо-товарів для розробки (лише локально, не на бойовому сайті)
 - `docker compose run --rm wpcli wp <cmd>` — WP-CLI
 - `composer lint` / `composer lint:fix` — стиль PHP; `composer test` — PHPUnit (юніт, Brain Monkey)
 - `npm install`, `npm run lint` / `npm run format` — стиль JS/CSS
