@@ -15,6 +15,6 @@
 
 ## Правила
 - Стиль: WordPress Coding Standards, відступи табами (`.editorconfig`).
-- Перед комітом: `composer lint` і `npm run lint` без помилок.
+- Перед комітом лінтери запускає git-хук `.githooks/pre-commit` (вмикається через `npm install` або `npm run prepare`). Обходити `--no-verify` не можна.
 - Один коміт = одна мінімальна змістовна зміна; повідомлення — Conventional Commits, пояснює що й навіщо.
 - Ніколи не комітити `.env` і секрети.
