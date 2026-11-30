@@ -25,4 +25,6 @@ wp language plugin install woocommerce uk
 wp theme activate comp-net
 wp plugin activate comp-net-core
 
+scripts/configure.sh
+
 echo "Готово: $WP_URL/wp-admin  логін: admin  пароль: $ADMIN_PASS"
