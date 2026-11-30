@@ -49,3 +49,10 @@ wp eval-file - < scripts/setup-shipping.php
 # українських плагінів (Нова пошта, еквайринг); блоковий їх ігнорує.
 wp post update "$(wp option get woocommerce_checkout_page_id)" \
 	--post_content='<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->'
+
+# Головна: статична сторінка (виводиться шаблоном front-page.php теми).
+if [ -z "$(wp post list --post_type=page --name=home --field=ID)" ]; then
+	wp post create --post_type=page --post_status=publish --post_title="Головна" --post_name=home
+fi
+wp option update show_on_front page
+wp option update page_on_front "$(wp post list --post_type=page --name=home --field=ID)"

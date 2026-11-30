@@ -105,3 +105,16 @@ function loop_specs(): void {
 	echo '</dl>';
 }
 add_action( 'woocommerce_after_shop_loop_item_title', __NAMESPACE__ . '\loop_specs', 6 );
+
+/**
+ * Адреса категорії товарів за slug; якщо категорії немає — сторінка магазину.
+ *
+ * @param string $slug Slug категорії.
+ * @return string
+ */
+function category_link( string $slug ): string {
+	$term = get_term_by( 'slug', $slug, 'product_cat' );
+	$link = $term ? get_term_link( $term ) : '';
+
+	return is_string( $link ) && '' !== $link ? $link : wc_get_page_permalink( 'shop' );
+}
