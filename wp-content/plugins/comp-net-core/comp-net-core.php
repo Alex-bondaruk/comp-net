@@ -18,6 +18,7 @@ const VERSION = '0.1.0';
 
 require_once __DIR__ . '/includes/class-catalog.php';
 require_once __DIR__ . '/includes/class-checkout.php';
+require_once __DIR__ . '/includes/class-specs.php';
 
 register_activation_hook( __FILE__, array( Catalog::class, 'seed' ) );
 
