@@ -10,10 +10,11 @@
 ## Команди
 - `docker compose up -d` — запуск (спершу `cp .env.example .env`)
 - `docker compose run --rm wpcli wp <cmd>` — WP-CLI
-- `composer lint` / `composer lint:fix` — перевірка/автовиправлення стилю
+- `composer lint` / `composer lint:fix` — стиль PHP
+- `npm install`, `npm run lint` / `npm run format` — стиль JS/CSS
 
 ## Правила
 - Стиль: WordPress Coding Standards, відступи табами (`.editorconfig`).
-- Перед комітом: `composer lint` без помилок.
+- Перед комітом: `composer lint` і `npm run lint` без помилок.
 - Один коміт = одна мінімальна змістовна зміна; повідомлення — Conventional Commits, пояснює що й навіщо.
 - Ніколи не комітити `.env` і секрети.

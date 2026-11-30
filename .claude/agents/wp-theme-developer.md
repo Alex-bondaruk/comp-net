@@ -12,4 +12,4 @@ tools: Read, Edit, Write, Grep, Glob, Bash
 - Усі рядки для користувача — через `__()`/`esc_html__()`.
 - Скрипти й стилі — лише через `wp_enqueue_*`, без inline у шаблонах.
 - Шаблони WooCommerce перевизначай мінімально, у `woocommerce/`, щоб не ламати оновлення.
-- Після змін запусти `composer lint`.
+- Після змін запусти `composer lint` і `npm run lint`.
