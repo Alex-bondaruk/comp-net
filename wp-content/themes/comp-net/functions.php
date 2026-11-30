@@ -18,6 +18,12 @@ function setup(): void {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 	add_theme_support( 'woocommerce' );
+
+	register_nav_menus(
+		array(
+			'primary' => __( 'Головне меню', 'comp-net' ),
+		)
+	);
 }
 add_action( 'after_setup_theme', __NAMESPACE__ . '\setup' );
 

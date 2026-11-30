@@ -47,3 +47,82 @@ img {
 .cn-main {
 	padding-block: 2rem;
 }
+
+/* Шапка */
+.cn-header {
+	border-bottom: 1px solid var(--cn-color-border);
+	background: var(--cn-color-bg);
+}
+
+.cn-header__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem var(--cn-gap);
+	padding-block: 1rem;
+}
+
+.cn-header__logo {
+	color: var(--cn-color-text);
+	font-size: 1.5rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.cn-header__nav {
+	flex: 1 1 auto;
+}
+
+.cn-menu,
+.cn-lang {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cn-menu a {
+	color: var(--cn-color-text);
+	text-decoration: none;
+}
+
+.cn-menu a:hover {
+	color: var(--cn-color-primary);
+}
+
+.cn-header__tools {
+	display: flex;
+	align-items: center;
+	gap: var(--cn-gap);
+}
+
+.cn-lang a {
+	color: var(--cn-color-muted);
+	font-size: 0.875rem;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.cn-lang .current-lang a {
+	color: var(--cn-color-text);
+	font-weight: 700;
+}
+
+.cn-cart {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	text-decoration: none;
+}
+
+.cn-cart__count {
+	min-width: 1.5rem;
+	padding: 0 0.4rem;
+	border-radius: 999px;
+	background: var(--cn-color-primary);
+	color: #fff;
+	font-size: 0.8125rem;
+	text-align: center;
+}
