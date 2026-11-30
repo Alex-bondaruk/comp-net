@@ -1,0 +1,19 @@
+# comp-net
+
+Інтернет-магазин комп'ютерної техніки: WordPress + WooCommerce, PHP 8.1+.
+
+## Структура
+- `wp-content/themes/comp-net` — тема (тільки вигляд), namespace `CompNet\Theme`, domain `comp-net`
+- `wp-content/plugins/comp-net-core` — бізнес-логіка, namespace `CompNet\Core`, domain `comp-net-core`
+- `.claude/agents` — субагенти (code-reviewer, security-auditor, theme/plugin-developer, devops)
+
+## Команди
+- `docker compose up -d` — запуск (спершу `cp .env.example .env`)
+- `docker compose run --rm wpcli wp <cmd>` — WP-CLI
+- `composer lint` / `composer lint:fix` — перевірка/автовиправлення стилю
+
+## Правила
+- Стиль: WordPress Coding Standards, відступи табами (`.editorconfig`).
+- Перед комітом: `composer lint` без помилок.
+- Один коміт = одна мінімальна змістовна зміна; повідомлення — Conventional Commits, пояснює що й навіщо.
+- Ніколи не комітити `.env` і секрети.
