@@ -15,3 +15,7 @@ namespace CompNet\Core;
 defined( 'ABSPATH' ) || exit;
 
 const VERSION = '0.1.0';
+
+require_once __DIR__ . '/includes/class-catalog.php';
+
+register_activation_hook( __FILE__, array( Catalog::class, 'seed' ) );
