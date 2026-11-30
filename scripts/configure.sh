@@ -26,3 +26,6 @@ wp eval 'CompNet\Core\Catalog::seed();'
 if [ "$(wp option get woocommerce_custom_orders_table_enabled 2>/dev/null || true)" != "yes" ]; then
 	wp wc hpos enable
 fi
+
+# Головне меню з категорій (потребує активної теми з місцем `primary`).
+wp eval-file - < scripts/setup-menu.php
