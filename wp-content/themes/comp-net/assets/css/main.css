@@ -1,0 +1,49 @@
+/* Дизайн-токени: бренд змінюється тут. */
+:root {
+	--cn-color-bg: #fff;
+	--cn-color-surface: #f4f6f8;
+	--cn-color-text: #1a2230;
+	--cn-color-muted: #5b6676;
+	--cn-color-primary: #1d5fd1;
+	--cn-color-primary-dark: #1649a3;
+	--cn-color-border: #dde2e8;
+	--cn-radius: 8px;
+	--cn-gap: 1.5rem;
+	--cn-container: 1200px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--cn-color-bg);
+	color: var(--cn-color-text);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	line-height: 1.5;
+}
+
+a {
+	color: var(--cn-color-primary);
+}
+
+a:hover {
+	color: var(--cn-color-primary-dark);
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+.cn-container {
+	width: min(100% - 2rem, var(--cn-container));
+	margin-inline: auto;
+}
+
+.cn-main {
+	padding-block: 2rem;
+}

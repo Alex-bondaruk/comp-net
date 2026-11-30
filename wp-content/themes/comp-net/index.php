@@ -6,6 +6,7 @@
  */
 
 get_header();
+echo '<main class="cn-main cn-container">';
 
 if ( have_posts() ) {
 	while ( have_posts() ) {
@@ -15,4 +16,5 @@ if ( have_posts() ) {
 	}
 }
 
+echo '</main>';
 get_footer();

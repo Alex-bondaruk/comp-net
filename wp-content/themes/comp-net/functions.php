@@ -20,3 +20,17 @@ function setup(): void {
 	add_theme_support( 'woocommerce' );
 }
 add_action( 'after_setup_theme', __NAMESPACE__ . '\setup' );
+
+/**
+ * Підключає стилі теми. Версія — час зміни файла, щоб оновлювався кеш.
+ */
+function enqueue_assets(): void {
+	$path = get_template_directory() . '/assets/css/main.css';
+	wp_enqueue_style(
+		'comp-net-main',
+		get_template_directory_uri() . '/assets/css/main.css',
+		array(),
+		(string) filemtime( $path )
+	);
+}
+add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
