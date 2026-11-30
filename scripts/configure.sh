@@ -44,3 +44,8 @@ wp post update "$(wp option get woocommerce_shop_page_id)" --post_title="Маг�
 
 # Доставка: зона «Україна» (самовивіз + Нова пошта). Вартість — тимчасова.
 wp eval-file - < scripts/setup-shipping.php
+
+# Класичний чекаут: на ньому працюють фільтри полів плагіна та більшість
+# українських плагінів (Нова пошта, еквайринг); блоковий їх ігнорує.
+wp post update "$(wp option get woocommerce_checkout_page_id)" \
+	--post_content='<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->'
