@@ -1,0 +1,20 @@
+# Секрети та локальне оточення
+.env
+*.local
+
+# Залежності
+/vendor/
+node_modules/
+
+# Ядро WordPress, завантаження та кеш (живуть у Docker-томах)
+/wordpress/
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+
+# IDE / ОС
+.idea/
+.vscode/
+.DS_Store
+*.log
+.phpcs-cache
