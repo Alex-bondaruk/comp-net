@@ -1,0 +1,17 @@
+<?php
+/**
+ * Plugin Name: Comp-Net Core
+ * Description: Бізнес-логіка інтернет-магазину comp-net.
+ * Version: 0.1.0
+ * Requires at least: 6.5
+ * Requires PHP: 8.1
+ * Text Domain: comp-net-core
+ *
+ * @package CompNetCore
+ */
+
+namespace CompNet\Core;
+
+defined( 'ABSPATH' ) || exit;
+
+const VERSION = '0.1.0';
