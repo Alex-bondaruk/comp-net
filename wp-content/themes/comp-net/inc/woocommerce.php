@@ -68,3 +68,40 @@ function cart_count_fragment( array $fragments ): array {
 	return $fragments;
 }
 add_filter( 'woocommerce_add_to_cart_fragments', __NAMESPACE__ . '\cart_count_fragment' );
+
+/**
+ * Виводить таблицю характеристик у картці товару в списку.
+ * Вибір рядків робить плагін (Specs); без нього таблиці немає.
+ */
+function loop_specs(): void {
+	global $product;
+
+	if ( ! $product instanceof \WC_Product || ! class_exists( '\CompNet\Core\Specs' ) ) {
+		return;
+	}
+
+	$specs = array();
+	foreach ( \CompNet\Core\Specs::slugs() as $slug ) {
+		$taxonomy       = wc_attribute_taxonomy_name( $slug );
+		$specs[ $slug ] = array(
+			'label' => wc_attribute_label( $taxonomy ),
+			'value' => $product->get_attribute( $taxonomy ),
+		);
+	}
+
+	$rows = \CompNet\Core\Specs::loop_rows( $specs );
+	if ( ! $rows ) {
+		return;
+	}
+
+	echo '<dl class="cn-specs">';
+	foreach ( $rows as $row ) {
+		printf(
+			'<div class="cn-specs__row"><dt>%1$s</dt><dd>%2$s</dd></div>',
+			esc_html( $row['label'] ),
+			esc_html( $row['value'] )
+		);
+	}
+	echo '</dl>';
+}
+add_action( 'woocommerce_after_shop_loop_item_title', __NAMESPACE__ . '\loop_specs', 6 );
