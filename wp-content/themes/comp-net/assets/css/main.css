@@ -221,7 +221,8 @@ img {
 
 .cn-filter__title {
 	margin: 0 0 0.75rem;
-	font-size: 1rem;
+	font-size: 0.875rem;
+	font-weight: 600;
 }
 
 .cn-filter ul {
@@ -301,7 +302,8 @@ img {
 	}
 }
 
-.woocommerce ul.products li.product {
+.woocommerce ul.products li.product,
+.woocommerce-page ul.products[class*="columns-"] li.product {
 	display: flex;
 	flex-direction: column;
 	float: none;
@@ -387,4 +389,86 @@ img {
 .woocommerce ul.products li.product .button:hover {
 	background: var(--cn-primary-dark);
 	color: var(--cn-surface);
+}
+
+/* Фільтри: рядки з чекбоксами */
+.cn-filter {
+	background: var(--cn-surface);
+}
+
+.cn-filter ul {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.cn-filter li {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	margin: 0;
+	padding: 0;
+}
+
+.cn-filter li a {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 0.625rem;
+	color: var(--cn-ink);
+	font-size: 0.875rem;
+	text-decoration: none;
+}
+
+.cn-filter li a::before {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	border: 1px solid var(--cn-line);
+	border-radius: var(--cn-radius-image);
+	background: var(--cn-surface);
+	content: "";
+}
+
+.cn-filter li a:hover::before {
+	border-color: var(--cn-primary);
+}
+
+.woocommerce .cn-filter li.woocommerce-widget-layered-nav-list__item--chosen a {
+	font-weight: 600;
+}
+
+/* Гасимо іконку-хрестик WooCommerce: вибраний пункт — заповнений чекбокс. */
+.woocommerce .cn-filter li.woocommerce-widget-layered-nav-list__item--chosen a::before {
+	margin: 0;
+	border-color: var(--cn-primary);
+	background: var(--cn-primary);
+	color: transparent;
+	font-family: inherit;
+	content: "";
+}
+
+.cn-filter .count {
+	color: var(--cn-muted);
+	font-size: 0.8125rem;
+}
+
+.cn-filter .price_slider_amount {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+
+.cn-filter .price_slider_amount .price_label {
+	color: var(--cn-muted);
+	font-size: 0.8125rem;
+}
+
+.cn-filter .price_slider_amount .button {
+	min-height: 36px;
+	padding: 0 1rem;
+	font-size: 0.875rem;
+	font-weight: 600;
 }
