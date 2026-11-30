@@ -18,3 +18,6 @@ wp option update woocommerce_price_decimal_sep ","
 wp option update woocommerce_allowed_countries "specific"
 wp option update woocommerce_specific_allowed_countries '["UA"]' --format=json
 wp eval '$s = (array) get_option( "woocommerce_cod_settings", array() ); $s["enabled"] = "yes"; $s["title"] = $s["title"] ?? "Оплата при отриманні"; update_option( "woocommerce_cod_settings", $s );'
+
+# Каталог: категорії та атрибути з плагіна comp-net-core.
+wp eval 'CompNet\Core\Catalog::seed();'
