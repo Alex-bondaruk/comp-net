@@ -11,11 +11,12 @@
 - `docker compose up -d` — запуск (спершу `cp .env.example .env`)
 - `scripts/install.sh` — перше встановлення; `scripts/configure.sh` — плагіни й мови (ідемпотентно)
 - `docker compose run --rm wpcli wp <cmd>` — WP-CLI
-- `composer lint` / `composer lint:fix` — стиль PHP
+- `composer lint` / `composer lint:fix` — стиль PHP; `composer test` — PHPUnit (юніт, Brain Monkey)
 - `npm install`, `npm run lint` / `npm run format` — стиль JS/CSS
 
 ## Правила
 - Стиль: WordPress Coding Standards, відступи табами (`.editorconfig`).
+- Нова логіка плагіна — з тестами в `tests/Unit` (мокай WP через Brain Monkey).
 - Перед комітом лінтери запускає git-хук `.githooks/pre-commit` (вмикається через `npm install` або `npm run prepare`). Обходити `--no-verify` не можна.
 - Один коміт = одна мінімальна змістовна зміна; повідомлення — Conventional Commits, пояснює що й навіщо.
 - Ніколи не комітити `.env` і секрети.
