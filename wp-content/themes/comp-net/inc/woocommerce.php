@@ -53,3 +53,18 @@ function register_shop_sidebar(): void {
 	);
 }
 add_action( 'widgets_init', __NAMESPACE__ . '\register_shop_sidebar' );
+
+/**
+ * Оновлює лічильник кошика в шапці після додавання товару (AJAX-фрагмент).
+ *
+ * @param array<string, string> $fragments Фрагменти WooCommerce.
+ * @return array<string, string>
+ */
+function cart_count_fragment( array $fragments ): array {
+	$count = WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+
+	$fragments['span.cn-cart__count'] = '<span class="cn-cart__count">' . esc_html( (string) $count ) . '</span>';
+
+	return $fragments;
+}
+add_filter( 'woocommerce_add_to_cart_fragments', __NAMESPACE__ . '\cart_count_fragment' );

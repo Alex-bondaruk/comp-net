@@ -97,26 +97,31 @@ img {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 1rem var(--cn-gap);
-	padding-block: 1rem;
+	justify-content: space-between;
+	gap: 0.5rem var(--cn-gap);
+	min-height: 72px;
+	padding-block: 0.75rem;
 }
 
 .cn-header__logo {
 	color: var(--cn-ink);
 	font-size: 1.5rem;
-	font-weight: 700;
+	font-weight: 800;
+	letter-spacing: -0.01em;
 	text-decoration: none;
 }
 
 .cn-header__nav {
+	display: flex;
 	flex: 1 1 auto;
+	justify-content: center;
 }
 
 .cn-menu,
 .cn-lang {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.25rem 1rem;
+	gap: 0.25rem 1.75rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -124,46 +129,68 @@ img {
 
 .cn-menu a {
 	color: var(--cn-ink);
+	font-size: 0.9375rem;
+	font-weight: 500;
 	text-decoration: none;
 }
 
-.cn-menu a:hover {
+.cn-menu a:hover,
+.cn-menu .current-menu-item a {
 	color: var(--cn-primary);
 }
 
 .cn-header__tools {
 	display: flex;
 	align-items: center;
-	gap: var(--cn-gap);
+	gap: 1.25rem;
+}
+
+.cn-lang {
+	gap: 0.625rem;
 }
 
 .cn-lang a {
 	color: var(--cn-muted);
-	font-size: 0.875rem;
+	font-size: 0.8125rem;
 	text-decoration: none;
-	text-transform: uppercase;
 }
 
 .cn-lang .current-lang a {
 	color: var(--cn-ink);
-	font-weight: 700;
+	font-weight: 800;
 }
 
 .cn-cart {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
+	color: var(--cn-ink);
+	font-size: 0.9375rem;
+	font-weight: 600;
 	text-decoration: none;
+}
+
+.cn-cart:hover {
+	color: var(--cn-primary);
 }
 
 .cn-cart__count {
 	min-width: 1.5rem;
-	padding: 0 0.4rem;
-	border-radius: 999px;
+	padding: 0.125rem 0.5rem;
+	border-radius: var(--cn-radius-pill);
 	background: var(--cn-primary);
-	color: #fff;
+	color: var(--cn-surface);
 	font-size: 0.8125rem;
 	text-align: center;
+}
+
+@media (max-width: 899px) {
+
+	.cn-header__nav {
+		order: 3;
+		flex-basis: 100%;
+		justify-content: flex-start;
+	}
 }
 
 /* Магазин: колонка фільтрів + список товарів */
