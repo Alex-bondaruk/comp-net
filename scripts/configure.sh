@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.."
 wp() { docker compose run --rm -T wpcli wp "$@"; }
 
 wp plugin install polylang --version="$POLYLANG_VERSION" --activate
+wp plugin install advanced-custom-fields --version="$ACF_VERSION" --activate
 wp eval-file - < scripts/setup-languages.php
 
 # Store settings: Ukraine, hryvnia, cash on delivery.

@@ -2,3 +2,4 @@
 # Keep in sync with docs/plugins.md; bump only after the wp-plugin-vetting checks.
 WOOCOMMERCE_VERSION="11.3.1"
 POLYLANG_VERSION="3.9.2"
+ACF_VERSION="6.8.12"
