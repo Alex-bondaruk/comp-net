@@ -45,7 +45,7 @@ Status legend: ✅ done · 🟡 partial · ⬜ missing.
 | Data model: standard tables + HPOS; custom tables only with proven need (suppliers/price feeds, warehouses, service requests) | An ADR in `docs/adr/` before the first migration | wp-architect | 🟡 (owner questions open) |
 | Catalog: categories, attributes (`cpu`, `ram`, `storage`, `screen`, `warranty`, `brand`) | `Catalog::seed()` idempotent; unit tests | wp-plugin-developer | ✅ |
 | WooCommerce compatibility: HPOS declared by the plugin | `Compat::declare_hpos()`; plugin listed as compatible | wp-plugin-developer | ✅ |
-| Languages: Polylang uk (default) + en; English source strings with Ukrainian in `.po` | `scripts/i18n.sh`; product translation needs Polylang for WooCommerce | wp-architect | 🟡 |
+| Languages: Polylang uk (default) + en; English source strings with Ukrainian in `.po` | `scripts/i18n.sh`; product translation needs Polylang for WooCommerce; see `docs/adr/0001` | wp-architect | 🟡 |
 | Schema migrations (if tables appear) | Versioning + rollback, tested on an empty DB | wp-plugin-developer | ⬜ |
 
 ## Phase 4. Development in slices (one feature = one vertical slice)
@@ -97,7 +97,7 @@ restore from backup; monitoring (uptime, PHP errors, response time); personal-da
 
 1. Extend E2E to checkout (after the Nova Poshta/payment slices) and add axe accessibility checks.
 2. Mobile mockup (after the Figma limit resets) or committed mobile screenshots.
-3. ADRs: hosting, Polylang for WooCommerce, custom tables.
+3. ADRs: hosting, custom tables (done: `docs/adr/0001` Polylang, `0002` ACF; both Proposed, owner decisions pending).
 4. Deployment + backup/restore (after the hosting choice).
 5. Upgrade `@wordpress/scripts` to 35 to clear dev-tooling advisories.
 6. Raise PHPStan above level 5, one level per commit.
