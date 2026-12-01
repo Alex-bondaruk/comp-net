@@ -1,11 +1,24 @@
 # comp-net
 
-Інтернет-магазин комп'ютерної техніки на WordPress + WooCommerce.
+Online store for computer equipment on WordPress + WooCommerce.
 
-## Структура
+## Structure
 
-- `wp-content/themes/comp-net` — власна тема
-- `wp-content/plugins/comp-net-core` — бізнес-логіка магазину
-- `.claude/agents` — субагенти Claude Code для типових задач
+- `wp-content/themes/comp-net` - custom theme (presentation only)
+- `wp-content/plugins/comp-net-core` - store business logic
+- `.claude/agents`, `.claude/skills` - Claude Code subagents and skills
+- `docs/lifecycle.md` - site lifecycle plan and quality gates
+- `docs/skills-map.md` - which external WordPress skills were adapted and why
 
-> Документ доповнюється разом із проєктом.
+## Quick start
+
+```bash
+cp .env.example .env
+docker compose up -d
+scripts/install.sh
+scripts/configure.sh
+```
+
+See `CLAUDE.md` for commands, conventions and rules.
+
+> This document grows together with the project.

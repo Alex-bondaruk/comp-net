@@ -1,6 +1,7 @@
 <?php
-// Зона доставки «Україна» і способи доставки. Ідемпотентно (за назвою зони).
-// УВАГА: вартість — тимчасові значення, їх треба підтвердити в замовника.
+// The "Україна" shipping zone and its methods. Idempotent (matched by zone name).
+// Zone and method titles are Ukrainian site content (default language).
+// WARNING: costs are placeholders; confirm real tariffs with the store owner.
 
 $zone_name = 'Україна';
 $zone      = null;
@@ -10,7 +11,7 @@ foreach ( WC_Shipping_Zones::get_zones() as $data ) {
 	}
 }
 if ( $zone ) {
-	echo "Зона доставки вже є.\n";
+	echo "Shipping zone already exists.\n";
 	return;
 }
 
@@ -29,4 +30,4 @@ foreach ( $methods as list( $type, $settings ) ) {
 	$option_key  = 'woocommerce_' . $type . '_' . $instance_id . '_settings';
 	update_option( $option_key, array_merge( (array) get_option( $option_key, array() ), $settings ) );
 }
-echo "Зону доставки створено.\n";
+echo "Shipping zone created.\n";

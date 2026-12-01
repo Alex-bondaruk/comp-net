@@ -1,6 +1,6 @@
 <?php
-// Демо-товари для розробки. НЕ запускати на бойовому сайті.
-// Запуск: scripts/seed-demo.sh [--clean]. Ідемпотентно (ключ — SKU).
+// Demo products for development. Do NOT run on the live site.
+// Run via scripts/seed-demo.sh [--clean]. Idempotent (keyed by SKU).
 
 $clean = in_array( 'clean', $args ?? array(), true ) || getenv( 'DEMO_CLEAN' );
 
@@ -16,11 +16,12 @@ if ( $clean ) {
 	foreach ( $ids as $id ) {
 		wp_delete_post( $id, true );
 	}
-	echo 'Видалено демо-товарів: ' . count( $ids ) . "\n";
+	echo 'Demo products removed: ' . count( $ids ) . "\n";
 	return;
 }
 
-// [sku, назва, категорія, ціна UAH, [атрибути slug => значення]].
+// [sku, name, category, price UAH, [attribute slug => value]].
+// Names and attribute values are Ukrainian sample content for the default-language site.
 $items = array(
 	array( 'DEMO-LT-001', 'Lenovo IdeaPad 3 15IAU7', 'laptops', 24999, array( 'brand' => 'Lenovo', 'cpu' => 'Intel Core i5-1235U', 'ram' => '16 ГБ', 'storage' => '512 ГБ SSD', 'screen' => '15.6"', 'warranty' => '12 місяців' ) ),
 	array( 'DEMO-LT-002', 'ASUS Vivobook 16 X1605', 'laptops', 31999, array( 'brand' => 'ASUS', 'cpu' => 'AMD Ryzen 7 7730U', 'ram' => '16 ГБ', 'storage' => '1 ТБ SSD', 'screen' => '16"', 'warranty' => '24 місяці' ) ),
@@ -70,4 +71,4 @@ foreach ( $items as list( $sku, $name, $cat, $price, $attrs ) ) {
 	$product->save();
 	++$created;
 }
-echo "Створено демо-товарів: $created, усього демо: " . count( wc_get_products( array( 'limit' => -1, 'return' => 'ids', 'meta_key' => '_compnet_demo', 'meta_value' => '1' ) ) ) . "\n"; // phpcs:ignore
+echo "Demo products created: $created, total demo products: " . count( wc_get_products( array( 'limit' => -1, 'return' => 'ids', 'meta_key' => '_compnet_demo', 'meta_value' => '1' ) ) ) . "\n"; // phpcs:ignore

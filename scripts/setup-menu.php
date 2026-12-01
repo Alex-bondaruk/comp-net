@@ -1,10 +1,11 @@
 <?php
-// Головне меню: категорії каталогу. Ідемпотентно (пропускає, якщо меню вже є).
+// Main menu: catalog categories. Idempotent (skips if the menu already exists).
+// The menu name is Ukrainian site content (default language).
 
 $name = 'Головне меню';
 $menu = wp_get_nav_menu_object( $name );
 if ( $menu ) {
-	echo "Меню уже є.\n";
+	echo "Menu already exists.\n";
 } else {
 	$menu_id = wp_create_nav_menu( $name );
 	foreach ( array( 'laptops', 'desktops', 'components', 'peripherals', 'networking' ) as $slug ) {
@@ -25,7 +26,7 @@ if ( $menu ) {
 		);
 	}
 	$menu = wp_get_nav_menu_object( $menu_id );
-	echo "Меню створено.\n";
+	echo "Menu created.\n";
 }
 
 $locations            = get_theme_mod( 'nav_menu_locations', array() );

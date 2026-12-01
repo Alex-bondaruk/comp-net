@@ -1,18 +1,18 @@
-# Секрети та локальне оточення
+# Secrets and local environment
 .env
 *.local
 
-# Залежності
+# Dependencies
 /vendor/
 node_modules/
 
-# Ядро WordPress, завантаження та кеш (живуть у Docker-томах)
+# WordPress core, uploads and cache (live in Docker volumes)
 /wordpress/
 wp-content/uploads/
 wp-content/cache/
 wp-content/upgrade/
 
-# IDE / ОС
+# IDE / OS
 .idea/
 .vscode/
 .DS_Store

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Одноразове встановлення WordPress + WooCommerce у запущений Docker-стек.
-# Використання: scripts/install.sh   (після `docker compose up -d`)
+# One-time WordPress + WooCommerce installation into a running Docker stack.
+# Usage: scripts/install.sh   (after `docker compose up -d`)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 set -a; . ./.env; set +a
@@ -8,7 +8,7 @@ set -a; . ./.env; set +a
 wp() { docker compose run --rm -T wpcli wp "$@"; }
 
 if wp core is-installed 2>/dev/null; then
-	echo "WordPress уже встановлено — пропускаю."
+	echo "WordPress is already installed - skipping."
 	exit 0
 fi
 
@@ -27,4 +27,4 @@ wp plugin activate comp-net-core
 
 scripts/configure.sh
 
-echo "Готово: $WP_URL/wp-admin  логін: admin  пароль: $ADMIN_PASS"
+echo "Done: $WP_URL/wp-admin  login: admin  password: $ADMIN_PASS"

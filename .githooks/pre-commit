@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Блокує коміт, якщо змінені PHP/JS/CSS-файли не проходять лінтери.
+# Blocks the commit if changed PHP/JS/CSS files fail the linters.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 

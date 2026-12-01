@@ -1,6 +1,6 @@
 {
   "name": "comp-net/shop",
-  "description": "Інструменти розробки магазину comp-net",
+  "description": "Development tooling for the comp-net store",
   "type": "project",
   "license": "proprietary",
   "require-dev": {
