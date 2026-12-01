@@ -6,7 +6,7 @@
 - `wp-content/themes/comp-net` — тема (тільки вигляд), namespace `CompNet\Theme`, domain `comp-net`
 - `wp-content/plugins/comp-net-core` — бізнес-логіка, namespace `CompNet\Core`, domain `comp-net-core`
 - `.claude/agents` — субагенти (architect, designer, theme/plugin-developer, code-reviewer, security-auditor, qa, devops, release)
-- `.claude/skills` — навички: `wp-feature-flow` (кожна нова функція), `wp-release-check` (реліз)
+- `.claude/skills` — навички: `wp-feature-flow` (кожна нова функція), `wp-release-check` (реліз), `wp-plugin-core`, `wp-classic-theme`, `wp-rest-api`, `wp-phpstan`, `wp-ops`, `wp-performance`; карта джерел — `docs/skills-map.md`
 - `docs/lifecycle.md` — план життєвого циклу сайту й ворота якості; починай нову задачу з нього
 
 ## Команди
