@@ -5,9 +5,9 @@ description: Static analysis (PHPStan) for comp-net - setup, WordPress/WooCommer
 
 # PHPStan in comp-net
 
-**Status: not configured yet** (gap no. 1 in `docs/lifecycle.md`). This skill is the setup order and the rules.
+**Status: configured** (level 5, no baseline, runs in CI as the `PHPStan` job; `composer phpstan`). `phpstan/extension-installer` is deliberately not used: `phpstan.neon.dist` includes the WordPress extension explicitly. This skill is the rules for keeping it green.
 
-## Setup (one change = one commit)
+## Setup (already done; kept for rebuilding or raising the level)
 1. Dependencies: `composer require --dev phpstan/phpstan szepeviktor/phpstan-wordpress php-stubs/woocommerce-stubs`.
 2. `phpstan.neon.dist`:
 ```neon

@@ -15,7 +15,7 @@ Online store for computer equipment: WordPress + WooCommerce, PHP 8.1+.
 - `scripts/seed-demo.sh [--clean]` - 10 demo products for development (local only, never on the live site)
 - `scripts/i18n.sh` - regenerate `.pot` files and compile `.mo` for the theme and plugin
 - `docker compose run --rm wpcli wp <cmd>` - WP-CLI
-- `composer lint` / `composer lint:fix` - PHP style; `composer test` - PHPUnit (unit, Brain Monkey)
+- `composer lint` / `composer lint:fix` - PHP style; `composer test` - PHPUnit (unit, Brain Monkey); `composer phpstan` - static analysis (level 5)
 - `npm install`, `npm run lint` / `npm run format` - JS/CSS style
 
 ## Rules

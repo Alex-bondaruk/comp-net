@@ -21,6 +21,18 @@ jobs:
       - run: composer install --no-interaction --prefer-dist
       - run: composer lint
 
+  phpstan:
+    name: PHPStan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer phpstan
+
   phpunit:
     name: PHPUnit
     runs-on: ubuntu-latest

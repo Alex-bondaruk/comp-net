@@ -69,7 +69,7 @@ order emails -> customer account -> search/compare -> SEO/Schema -> analytics.
 | PHP style | PHPCS + WPCS + PHPCompatibilityWP | ✅ |
 | JS/CSS style | @wordpress/scripts (ESLint, Stylelint, Prettier) | ✅ |
 | Unit tests | PHPUnit 11 + Brain Monkey | ✅ (21 tests) |
-| Static analysis | PHPStan + `szepeviktor/phpstan-wordpress` (`wp-phpstan` skill) | ⬜ |
+| Static analysis | PHPStan level 5 + `szepeviktor/phpstan-wordpress` + WooCommerce stubs (`wp-phpstan` skill), CI job `PHPStan` | ✅ |
 | Integration tests with real WP/WC | WP test suite in Docker | ⬜ |
 | E2E: catalog -> cart -> checkout | Playwright (or `@wordpress/e2e-test-utils-playwright`) | ⬜ |
 | Security | wp-security-auditor manually; `composer audit`, `npm audit` in CI | 🟡 |
@@ -95,12 +95,12 @@ restore from backup; monitoring (uptime, PHP errors, response time); personal-da
 
 ## Gaps we close one by one (each its own commit)
 
-1. PHPStan (+ baseline) in `composer` and CI.
-2. Playwright E2E at least for "catalog -> cart" in CI.
-3. `composer audit` + `npm audit` in CI.
-4. Mobile mockup (after the Figma limit resets) or committed mobile screenshots.
-5. ADRs: hosting, Polylang for WooCommerce, custom tables.
-6. Deployment + backup/restore (after the hosting choice).
+1. Playwright E2E at least for "catalog -> cart" in CI.
+2. `composer audit` + `npm audit` in CI.
+3. Mobile mockup (after the Figma limit resets) or committed mobile screenshots.
+4. ADRs: hosting, Polylang for WooCommerce, custom tables.
+5. Deployment + backup/restore (after the hosting choice).
+6. Raise PHPStan above level 5, one level per commit.
 
 ## What agents do NOT do without a human
 
