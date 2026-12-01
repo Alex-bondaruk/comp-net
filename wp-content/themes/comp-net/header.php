@@ -26,7 +26,7 @@
 			wp_nav_menu(
 				array(
 					'theme_location' => 'primary',
-					'container'      => false,
+					'container'      => '',
 					'menu_class'     => 'cn-menu',
 					'fallback_cb'    => false,
 					'depth'          => 1,
