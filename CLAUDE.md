@@ -5,7 +5,9 @@
 ## Структура
 - `wp-content/themes/comp-net` — тема (тільки вигляд), namespace `CompNet\Theme`, domain `comp-net`
 - `wp-content/plugins/comp-net-core` — бізнес-логіка, namespace `CompNet\Core`, domain `comp-net-core`
-- `.claude/agents` — субагенти (code-reviewer, security-auditor, theme/plugin-developer, devops)
+- `.claude/agents` — субагенти (architect, designer, theme/plugin-developer, code-reviewer, security-auditor, qa, devops, release)
+- `.claude/skills` — навички: `wp-feature-flow` (кожна нова функція), `wp-release-check` (реліз)
+- `docs/lifecycle.md` — план життєвого циклу сайту й ворота якості; починай нову задачу з нього
 
 ## Команди
 - `docker compose up -d` — запуск (спершу `cp .env.example .env`)
