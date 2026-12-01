@@ -1,33 +1,34 @@
 ---
 name: wp-ops
-description: Безпечна робота з WP-CLI та операційні задачі comp-net у Docker - плагіни, cron, кеш, експорт/імпорт БД, search-replace, міграції. Використовуй для будь-яких команд wp та змін даних сайту.
+description: Safe WP-CLI work and operations for comp-net in Docker - plugins, cron, cache, database export/import, search-replace, migrations. Use for any wp command and any change to site data.
 ---
 
-# WP-CLI і операції
+# WP-CLI and operations
 
-Команди локально: `docker compose run --rm wpcli wp <cmd>` (профіль `tools`). Прод-хостинг ще не обрано - на проді нічого не виконуй без підтвердження людини.
+Local commands: `docker compose run --rm wpcli wp <cmd>` (profile `tools`). The production host is not chosen yet - run nothing on production without human confirmation.
 
-## Перед будь-якою зміною
-1. Яке середовище? (local / staging / production). Невідомо - зупинись і спитай.
-2. Таргет: `--path` (в контейнері WP у `/var/www/html`), для multisite `--url`.
-3. Бекап: `wp db export /tmp/backup-$(date +%F-%H%M).sql` **перед** ризикованим.
-4. `wp --info`, `wp core version`, `wp plugin list` - орієнтація.
+## Before any change
+1. Which environment? (local / staging / production). Unknown - stop and ask.
+2. Target: `--path` (in the container WordPress is at `/var/www/html`), `--url` for multisite.
+3. Backup: `wp db export /tmp/backup-$(date +%F-%H%M).sql` **before** anything risky.
+4. `wp --info`, `wp core version`, `wp plugin list` to orient yourself.
 
-## Високий ризик (лише з явним підтвердженням)
-`wp db reset`, `wp db import`, `wp search-replace`, масові `wp post delete --force --all`, `wp user delete --reassign`, масове оновлення плагінів/тем, `docker compose down -v`.
+## High risk (only with explicit confirmation)
+`wp db reset`, `wp db import`, `wp search-replace`, mass `wp post delete --force --all`, `wp user delete --reassign`, bulk plugin/theme updates, `docker compose down -v`.
 
-## Search-replace (міграція домену)
-1. `wp db export` -> 2. `wp search-replace OLD NEW --dry-run --all-tables-with-prefix --report-changed-only` -> 3. перегляд звіту -> 4. реальний запуск без `--dry-run` -> 5. `wp cache flush && wp rewrite flush` -> 6. димовий тест.
-Для WooCommerce особливо обережно: серіалізовані налаштування, сесії, дані замовлень; `--precise`, не чіпай blob-колонки.
+## Search-replace (domain migration)
+1. `wp db export` -> 2. `wp search-replace OLD NEW --dry-run --all-tables-with-prefix --report-changed-only` -> 3. review the report -> 4. run for real without `--dry-run` -> 5. `wp cache flush && wp rewrite flush` -> 6. smoke test.
+Be extra careful with WooCommerce: serialized settings, sessions, order data; use `--precise`, do not touch blob columns.
 
-## Типові задачі
-- Плагіни/теми: `wp plugin list`, `wp plugin activate <slug>`, `wp theme activate comp-net`.
-- Cron: `wp cron event list`; `wp cron event run <hook>` (не запускай «все» на проді). WooCommerce використовує Action Scheduler: `wp action-scheduler` / WooCommerce > Status > Scheduled Actions.
-- Кеш: `wp cache flush`, `wp rewrite flush` (після зміни постійних посилань).
+## Common tasks
+- Plugins/themes: `wp plugin list`, `wp plugin activate <slug>`, `wp theme activate comp-net`.
+- Cron: `wp cron event list`; `wp cron event run <hook>` (never "run everything" on production). WooCommerce uses Action Scheduler (WooCommerce > Status > Scheduled Actions).
+- Cache: `wp cache flush`, `wp rewrite flush` (after permalink changes).
 - HPOS: `wp option get woocommerce_custom_orders_table_enabled`.
+- Translations: `scripts/i18n.sh` regenerates `.pot` and compiles `.mo`.
 
-## Скрипти й автоматизація
-Скрипти з `set -euo pipefail`; деструктивні дії лише з явним прапором (`--apply`); ідемпотентність (як `scripts/configure.sh`); у CI - лише читання.
+## Scripts and automation
+Scripts use `set -euo pipefail`; destructive actions only behind an explicit flag (`--apply`); keep them idempotent (like `scripts/configure.sh`); in CI use read-only commands.
 
-## Типові помилки
-«This does not seem to be a WordPress installation» - не той `--path`/контейнер. `--allow-root` без потреби не використовуй.
+## Common errors
+"This does not seem to be a WordPress installation" - wrong `--path` or container. Do not use `--allow-root` unless you must.

@@ -1,27 +1,27 @@
 ---
 name: wp-release-check
-description: Чеклист релізу comp-net - перед деплоєм на staging або production. Використовуй, коли користувач просить випустити/задеплоїти або підготувати реліз.
+description: comp-net release checklist - before deploying to staging or production. Use when the user asks to release/deploy or prepare a release.
 ---
 
-# Чеклист релізу
+# Release checklist
 
-Джерело: `docs/lifecycle.md` (фази 6-7). Для кожного пункту фіксуй доказ (вивід команди), а не «зроблено».
+Source: `docs/lifecycle.md` (phases 6-7). For every item record evidence (command output), not "done".
 
-**Перед релізом**
-- [ ] `git status` чистий; гілка `main`; CI зелений (`gh run list --limit 1`).
-- [ ] `composer lint`, `composer test`, `npm run lint` локально зелені.
-- [ ] `composer audit` і `npm audit` - відомі вразливості розібрано.
-- [ ] Версії теми/плагіна підняті, changelog оновлено.
-- [ ] Немає демо-даних і заглушок для прод: `[PLACEHOLDER]`, вигаданих контактів, тарифів-заглушок (80/150 грн), `WP_DEBUG` вимкнено.
-- [ ] Свіжий бекап БД і `uploads`; **відновлення перевірено** на staging.
+**Before the release**
+- [ ] `git status` is clean; branch `main`; CI is green (`gh run list --limit 1`).
+- [ ] `composer lint`, `composer test`, `npm run lint` are green locally.
+- [ ] `composer audit` and `npm audit` - known vulnerabilities triaged.
+- [ ] Theme/plugin versions bumped, changelog updated.
+- [ ] No demo data or stand-ins for production: `[PLACEHOLDER]`, invented contacts, placeholder tariffs (80/150 UAH); `WP_DEBUG` is off.
+- [ ] Fresh backup of the database and `uploads`; **restore verified** on staging.
 
-**Деплой**
-- [ ] Спочатку staging, димовий тест: головна, каталог, товар, кошик, чекаут, лист замовлення, тестова оплата.
-- [ ] План відкату записано до початку.
-- [ ] Production у вікно низького трафіку; кеш скинуто; `wp rewrite flush` за потреби.
+**Deploy**
+- [ ] Staging first, smoke test: home, catalog, product, cart, checkout, order email, test payment.
+- [ ] Rollback plan written before starting.
+- [ ] Production in a low-traffic window; cache flushed; `wp rewrite flush` if needed.
 
-**Після**
-- [ ] Димовий тест на проді, перегляд логів помилок 30 хв.
-- [ ] Тег у git, нотатка про реліз.
+**After**
+- [ ] Smoke test on production, watch the error logs for 30 minutes.
+- [ ] Git tag and release note.
 
-Не роби без підтвердження людини: будь-які дії на проді, `push --force`, видалення томів/файлів. Хостинг не обрано - до цього реліз на прод неможливий, зупинись і повідом.
+Do not do without human confirmation: any production action, `push --force`, deleting volumes/files. Hosting is not chosen - until then a production release is impossible; stop and report.

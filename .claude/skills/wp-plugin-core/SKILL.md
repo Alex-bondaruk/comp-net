@@ -1,40 +1,43 @@
 ---
 name: wp-plugin-core
-description: Правила розробки плагіна comp-net-core - структура, хуки, життєвий цикл, безпека, дані й cron, сумісність з WooCommerce (HPOS). Використовуй при будь-якій зміні в wp-content/plugins/comp-net-core.
+description: Rules for developing the comp-net-core plugin - structure, hooks, lifecycle, security, data and cron, WooCommerce (HPOS) compatibility. Use for any change in wp-content/plugins/comp-net-core.
 ---
 
-# Плагін comp-net-core
+# comp-net-core plugin
 
-Namespace `CompNet\Core`, text domain `comp-net-core`, PHP 8.1+. Тема сюди не потрапляє, і навпаки.
+Namespace `CompNet\Core`, text domain `comp-net-core`, PHP 8.1+. The theme stays out of here, and vice versa.
 
-## Структура
-- Один bootstrap `comp-net-core.php` із заголовком; важкого коду при завантаженні файлу немає - лише `require` класів і реєстрація хуків.
-- Логіка в класах `includes/class-*.php`, реєстрація хуків - у статичному `init()`; адмін-код - під `is_admin()` або адмін-хуками.
-- Чиста логіка (вибір, форматування, правила) - окремі класи без залежності від глобального стану WP: так вона тестується Brain Monkey (`tests/Unit`). Нова логіка без тесту не приймається.
+## Structure
+- One bootstrap `comp-net-core.php` with the plugin header; no heavy code at file load - only `require` of classes and hook registration.
+- Logic in classes `includes/class-*.php`, hooks registered in a static `init()`; admin code under `is_admin()` or admin hooks.
+- Pure logic (selection, formatting, rules) in separate classes that do not depend on global WP state, so Brain Monkey can test them (`tests/Unit`). New logic without a test is not accepted.
 
-## Життєвий цикл
-- `register_activation_hook` / `register_deactivation_hook` - лише на верхньому рівні головного файлу, не всередині іншого хука.
-- Сидування (`Catalog::seed()`) ідемпотентне: повторний запуск нічого не дублює.
-- Видалення плагіна: `uninstall.php` з перевіркою `WP_UNINSTALL_PLUGIN`, прибирає лише власні дані. Товари й замовлення магазину плагін не видаляє ніколи.
-- Rewrite-правила скидай тільки після їх реєстрації.
+## Lifecycle
+- `register_activation_hook` / `register_deactivation_hook` only at the top level of the main file, never inside another hook.
+- Seeding (`Catalog::seed()`) is idempotent: running it again duplicates nothing.
+- Uninstall: `uninstall.php` guarded by `WP_UNINSTALL_PLUGIN`, removing only the plugin's own data. The plugin never deletes store products or orders.
+- Flush rewrite rules only after they are registered.
 
-## Безпека (чеклист для кожної форми, AJAX, REST)
-1. Вхід: читай явні ключі, не весь `$_POST`; `wp_unslash()` -> санітизація (`sanitize_text_field`, `absint`, `sanitize_email`...).
-2. Nonce захищає від CSRF, але **не авторизує**: поруч завжди `current_user_can()`.
-3. `wp_ajax_nopriv_*` - трафік ворожий: ніяких приватних даних у відповіді.
-4. Вивід - екранування за контекстом: `esc_html`, `esc_attr`, `esc_url`, `esc_textarea`; JSON - `wp_json_encode`.
-5. SQL - лише `$wpdb->prepare`, або API WP/WC; прямі запити в циклах заборонені.
-6. Після змін у чутливому коді - агент `wp-security-auditor`.
+## Security (checklist for every form, AJAX handler, REST route)
+1. Input: read explicit keys, not the whole `$_POST`; `wp_unslash()` -> sanitize (`sanitize_text_field`, `absint`, `sanitize_email`...).
+2. A nonce protects against CSRF but **does not authorize**: always pair it with `current_user_can()`.
+3. `wp_ajax_nopriv_*` traffic is hostile: no private data in the response.
+4. Output is escaped by context: `esc_html`, `esc_attr`, `esc_url`, `esc_textarea`; JSON via `wp_json_encode`.
+5. SQL only via `$wpdb->prepare` or WP/WC APIs; raw queries in loops are forbidden.
+6. After touching sensitive code, run the `wp-security-auditor` agent.
 
-## Дані
-- Мала конфігурація - Options API. Власні таблиці - лише за ADR (`docs/adr/`), з версією схеми й шляхом оновлення.
-- Cron/Action Scheduler: обробник ідемпотентний (може спрацювати двічі чи із запізненням) і має ручний запуск через WP-CLI.
+## Data
+- Small configuration: Options API. Custom tables only via an ADR (`docs/adr/`), with a schema version and an upgrade path.
+- Cron/Action Scheduler: handlers are idempotent (they may run twice or late) and have a manual trigger through WP-CLI.
+
+## Internationalization
+Source strings are English (`__( 'Laptops', 'comp-net-core' )`); Ukrainian lives in `languages/comp-net-core-uk.po`. After changing strings run `scripts/i18n.sh` and commit the `.pot`, `.po` and `.mo`.
 
 ## WooCommerce
-- Плагін працює й без WC (перевіряй `class_exists( 'WooCommerce' )`, не припускай наявність).
-- Замовлення - лише через CRUD-API (`wc_get_order()`, `$order->get_*()`), ніколи `get_post_meta` / `wp_posts`: у магазині ввімкнено HPOS.
-- Сумісність з HPOS декларується на `before_woocommerce_init`: `\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true )`. **Станом на зараз у плагіні цієї декларації немає** - додати окремим комітом.
-- Поля чекауту - тільки класичний шорткод-чекаут (блоковий ігнорує `woocommerce_checkout_fields`).
+- The plugin must work without WC (check `class_exists( 'WooCommerce' )`, never assume it is there).
+- Orders only through the CRUD API (`wc_get_order()`, `$order->get_*()`), never `get_post_meta` / `wp_posts`: HPOS is enabled in the store.
+- HPOS compatibility is declared in `Compat::declare_hpos()` on `before_woocommerce_init`. If the plugin ever touches orders directly, revisit that declaration.
+- Checkout fields work only with the classic shortcode checkout (the block checkout ignores `woocommerce_checkout_fields`).
 
-## Перевірка
-`composer lint` · `composer test` · активація без фаталів і notices (`docker compose run --rm wpcli wp plugin deactivate comp-net-core && ... activate comp-net-core`) · `scripts/configure.sh` двічі поспіль.
+## Verification
+`composer lint` · `composer test` · activation without fatals or notices (`docker compose run --rm wpcli wp plugin deactivate comp-net-core`, then `activate`) · `scripts/configure.sh` twice in a row.

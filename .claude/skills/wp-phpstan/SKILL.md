@@ -1,14 +1,14 @@
 ---
 name: wp-phpstan
-description: Статичний аналіз PHP (PHPStan) для comp-net - налаштування, стуби WordPress/WooCommerce, baseline, виправлення типами. Використовуй при додаванні PHPStan, при його помилках і при зростанні baseline.
+description: Static analysis (PHPStan) for comp-net - setup, WordPress/WooCommerce stubs, baseline, fixing with types. Use when adding PHPStan, when it reports errors, and when the baseline grows.
 ---
 
-# PHPStan у comp-net
+# PHPStan in comp-net
 
-**Стан: ще не налаштовано** (прогалина №1 у `docs/lifecycle.md`). Ця навичка - порядок налаштування й правила.
+**Status: not configured yet** (gap no. 1 in `docs/lifecycle.md`). This skill is the setup order and the rules.
 
-## Налаштування (одна зміна = один коміт)
-1. Залежності: `composer require --dev phpstan/phpstan szepeviktor/phpstan-wordpress php-stubs/woocommerce-stubs`.
+## Setup (one change = one commit)
+1. Dependencies: `composer require --dev phpstan/phpstan szepeviktor/phpstan-wordpress php-stubs/woocommerce-stubs`.
 2. `phpstan.neon.dist`:
 ```neon
 includes:
@@ -23,20 +23,20 @@ parameters:
     bootstrapFiles:
         - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
 ```
-   Шляхи до стубів **перевір по факту** розкладці `vendor/` - не вгадуй.
-3. Composer-скрипт `"phpstan": "phpstan analyse --memory-limit=1G"` і крок у `.github/workflows/ci.yml` та `.githooks/pre-commit` (якщо швидко).
-4. Починай з нижчого рівня й піднімай; рівень піднімається окремим комітом.
+   **Verify the stub paths** against the real `vendor/` layout - do not guess.
+3. Composer script `"phpstan": "phpstan analyse --memory-limit=1G"`, a step in `.github/workflows/ci.yml` and in `.githooks/pre-commit` (if fast enough).
+4. Start at a lower level and raise it; each level bump is its own commit.
 
-## Правила
-- Виправляй **типами**, а не ігноруванням: `@param`/`@return` з формами масивів, `WP_REST_Request<...>`, `@var` для результатів запитів.
-- `ignoreErrors` - вузькі (regex на конкретний клас/повідомлення) з коментарем чому; широкі заборонені.
-- Baseline - лише для успадкованих помилок, щоб ратчетити вниз; **нові помилки в baseline не додаються**; `--generate-baseline` - окремий коміт із поясненням.
-- Стуби версії відповідають рантайму (WP 7.x, WC 11.x); зміна версій - перегенеруй/перевір.
+## Rules
+- Fix with **types**, not by ignoring: `@param` / `@return` with array shapes, `WP_REST_Request<...>`, `@var` for query results.
+- `ignoreErrors` entries are narrow (a regex for a specific class/message) with a comment explaining why; broad ones are forbidden.
+- The baseline is only for inherited errors, to ratchet down; **new errors are never added to the baseline**; `--generate-baseline` is its own commit with an explanation.
+- Stub versions match the runtime (WP 7.x, WC 11.x); after version changes re-check them.
 
-## Типові проблеми
-- «Class/function not found»: стуби не підключені (`bootstrapFiles`/`scanFiles`) - не глуши помилку.
-- Дуже багато помилок: звузь `paths`, зменш `level`.
-- Брак пам'яті: `--memory-limit`.
+## Common problems
+- "Class/function not found": stubs are not loaded (`bootstrapFiles` / `scanFiles`) - do not silence the error.
+- Far too many errors: narrow `paths`, lower `level`.
+- Out of memory: `--memory-limit`.
 
-## Перевірка
-`composer phpstan` зелений локально й у CI; baseline не виріс (`git diff --stat phpstan-baseline.neon`).
+## Verification
+`composer phpstan` is green locally and in CI; the baseline did not grow (`git diff --stat phpstan-baseline.neon`).
