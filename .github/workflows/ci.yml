@@ -56,3 +56,28 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: composer install --no-interaction --prefer-dist
+      - name: Composer advisories (blocking)
+        run: composer audit
+      - run: npm ci
+      - name: npm advisories, shipped dependencies (blocking)
+        run: npm audit --omit=dev
+      # Dev tooling only (transitive deps of @wordpress/scripts); fixing needs a
+      # breaking major bump, so it is reported but does not fail the build.
+      - name: npm advisories, dev tooling (informational)
+        run: npm audit
+        continue-on-error: true
