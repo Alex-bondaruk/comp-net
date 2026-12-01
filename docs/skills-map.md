@@ -1,37 +1,37 @@
-# Карта навичок: що взято з WordPress/agent-skills
+# Skills map: what was taken from WordPress/agent-skills
 
-Джерело: [WordPress/agent-skills](https://github.com/WordPress/agent-skills) (GPL-2.0-or-later), прочитано 19 навичок
-у грудні 2026. Зовнішні навички **не встановлено**: наші власні переписані українською, адаптовані до стека
-(класична тема + плагін WooCommerce, Docker без wp-env) і доповнені тим, чого там немає. Їхній зміст
-складено за переказом SKILL.md/references; скрипти `*.mjs` та частину references не читали - перед
-спиранням на конкретну деталь звіряйся з першоджерелом.
+Source: [WordPress/agent-skills](https://github.com/WordPress/agent-skills) (GPL-2.0-or-later); all 19 skills were
+read in December 2026. The external skills are **not installed**: ours are rewritten, adapted to our stack
+(classic theme + WooCommerce plugin, Docker without wp-env) and extended with what they lack. Their content was
+gathered from summaries of SKILL.md/references; the `*.mjs` scripts and some references were not read, so verify
+against the original before relying on a specific detail.
 
-## Взято й адаптовано (власна навичка)
+## Taken and adapted (own skill)
 
-| Зовнішня | Наша | Що змінено |
+| External | Ours | What changed |
 |---|---|---|
-| wp-plugin-development | `wp-plugin-core` | + WooCommerce/HPOS, тести Brain Monkey, межа тема/плагін |
-| wp-rest-api | `wp-rest-api` | + розмежування з WC REST/Store API, наш namespace |
-| wp-phpstan | `wp-phpstan` | + наш розклад, стуби WC; чесно: ще не налаштовано |
-| wp-wpcli-and-ops | `wp-ops` | + docker compose wpcli, протокол search-replace, WC-особливості |
-| wp-performance | `wp-performance` | + локальні команди, правила для прод, кеш не віддає чуже |
-| (немає аналога) | `wp-classic-theme` | зовнішні - лише блокові теми; правила класичної написали самі |
-| wp-project-triage, wordpress-router | `CLAUDE.md` + `wp-feature-flow` | наш проєкт один і відомий - детектор типу репо не потрібен |
+| wp-plugin-development | `wp-plugin-core` | + WooCommerce/HPOS, Brain Monkey tests, theme/plugin boundary, i18n rule |
+| wp-rest-api | `wp-rest-api` | + boundary with WC REST/Store API, our namespace |
+| wp-phpstan | `wp-phpstan` | + our layout, WC stubs; honest note that it is not configured yet |
+| wp-wpcli-and-ops | `wp-ops` | + docker compose wpcli, search-replace protocol, WC specifics |
+| wp-performance | `wp-performance` | + local commands, production rules, cache never serves someone else's data |
+| (no equivalent) | `wp-classic-theme` | the external ones cover block themes only; classic-theme rules written by us |
+| wp-project-triage, wordpress-router | `CLAUDE.md` + `wp-feature-flow` | our project is one known repo - a repo-type detector is not needed |
 
-## Свідомо пропущено (коли повернутися)
+## Deliberately skipped (and when to revisit)
 
-| Зовнішня | Чому не зараз | Тригер повернення |
+| External | Why not now | Revisit trigger |
 |---|---|---|
-| wp-block-themes, wp-patterns | Тема класична, не блокова | Міграція на блокову тему |
-| wp-block-development, wp-interactivity-api | Власних блоків немає | Перший власний блок / інтерактив на Interactivity API |
-| wp-abilities-api, wp-ability-development, wp-abilities-audit, wp-abilities-verify | Немає агентного/MCP-сценарію; спершу перевірити, що вже дає WooCommerce | Потреба віддати магазин агентам |
-| wp-env | Маємо власний Docker-стек | Ніколи, якщо не змінимо оточення; ідея: порт Xdebug 9003 + pathMappings |
-| wp-playground, blueprint | Немає MySQL/WC-даних - для магазину не підходить | Одноразові демо/відтворення багів |
-| wp-plugin-directory-guidelines | Плагін приватний, у каталог WordPress.org не йде | Рішення публікувати плагін; тоді ще й правила назв (`X for WooCommerce`, slug без `woo-`) |
-| wpds | Лише React/блоки на @wordpress/ui | Власний UI на React |
+| wp-block-themes, wp-patterns | The theme is classic, not block | Migration to a block theme |
+| wp-block-development, wp-interactivity-api | No custom blocks | The first custom block / Interactivity API interactivity |
+| wp-abilities-api, wp-ability-development, wp-abilities-audit, wp-abilities-verify | No agent/MCP scenario; first check what WooCommerce already provides | A need to expose the store to agents |
+| wp-env | We have our own Docker stack | Never, unless the environment changes; idea worth keeping: Xdebug port 9003 + pathMappings |
+| wp-playground, blueprint | No MySQL/WC data - unsuitable for a store | One-off demos / reproducing bugs |
+| wp-plugin-directory-guidelines | The plugin is private, not headed for WordPress.org | A decision to publish the plugin; then also naming rules (`X for WooCommerce`, no `woo-` slug) |
+| wpds | Only for React/blocks on @wordpress/ui | A custom React UI |
 
-## Прогалини, яких не закриває жодна зовнішня навичка (і ми їх відзначили)
+## Gaps no external skill closes (and we noted)
 
-- Специфіка WooCommerce (HPOS, `wc_*`, Store API) - беремо з документації WooCommerce, фіксуємо у своїх навичках.
-- Класична тема - наша `wp-classic-theme`.
-- Знахідка під час читання: плагін `comp-net-core` не декларує сумісність з HPOS (див. `wp-plugin-core`).
+- WooCommerce specifics (HPOS, `wc_*`, Store API) - taken from the WooCommerce docs and recorded in our skills.
+- The classic theme - our `wp-classic-theme`.
+- Found while reading: `comp-net-core` did not declare HPOS compatibility; fixed in `Compat::declare_hpos()`.

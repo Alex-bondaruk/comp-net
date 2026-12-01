@@ -1,25 +1,27 @@
 # comp-net
 
-Інтернет-магазин комп'ютерної техніки: WordPress + WooCommerce, PHP 8.1+.
+Online store for computer equipment: WordPress + WooCommerce, PHP 8.1+.
 
-## Структура
-- `wp-content/themes/comp-net` — тема (тільки вигляд), namespace `CompNet\Theme`, domain `comp-net`
-- `wp-content/plugins/comp-net-core` — бізнес-логіка, namespace `CompNet\Core`, domain `comp-net-core`
-- `.claude/agents` — субагенти (architect, designer, theme/plugin-developer, code-reviewer, security-auditor, qa, devops, release)
-- `.claude/skills` — навички: `wp-feature-flow` (кожна нова функція), `wp-release-check` (реліз), `wp-plugin-core`, `wp-classic-theme`, `wp-rest-api`, `wp-phpstan`, `wp-ops`, `wp-performance`; карта джерел — `docs/skills-map.md`
-- `docs/lifecycle.md` — план життєвого циклу сайту й ворота якості; починай нову задачу з нього
+## Structure
+- `wp-content/themes/comp-net` - theme (presentation only), namespace `CompNet\Theme`, domain `comp-net`
+- `wp-content/plugins/comp-net-core` - business logic, namespace `CompNet\Core`, domain `comp-net-core`
+- `.claude/agents` - subagents (architect, designer, theme/plugin-developer, code-reviewer, security-auditor, qa, devops, release)
+- `.claude/skills` - skills: `wp-feature-flow` (every new feature), `wp-release-check` (release), `wp-plugin-core`, `wp-classic-theme`, `wp-rest-api`, `wp-phpstan`, `wp-ops`, `wp-performance`; source map in `docs/skills-map.md`
+- `docs/lifecycle.md` - site lifecycle plan and quality gates; start every new task there
 
-## Команди
-- `docker compose up -d` — запуск (спершу `cp .env.example .env`)
-- `scripts/install.sh` — перше встановлення; `scripts/configure.sh` — плагіни й мови (ідемпотентно)
-- `scripts/seed-demo.sh [--clean]` — 10 демо-товарів для розробки (лише локально, не на бойовому сайті)
-- `docker compose run --rm wpcli wp <cmd>` — WP-CLI
-- `composer lint` / `composer lint:fix` — стиль PHP; `composer test` — PHPUnit (юніт, Brain Monkey)
-- `npm install`, `npm run lint` / `npm run format` — стиль JS/CSS
+## Commands
+- `docker compose up -d` - start (first `cp .env.example .env`)
+- `scripts/install.sh` - first install; `scripts/configure.sh` - plugins and languages (idempotent)
+- `scripts/seed-demo.sh [--clean]` - 10 demo products for development (local only, never on the live site)
+- `scripts/i18n.sh` - regenerate `.pot` files and compile `.mo` for the theme and plugin
+- `docker compose run --rm wpcli wp <cmd>` - WP-CLI
+- `composer lint` / `composer lint:fix` - PHP style; `composer test` - PHPUnit (unit, Brain Monkey)
+- `npm install`, `npm run lint` / `npm run format` - JS/CSS style
 
-## Правила
-- Стиль: WordPress Coding Standards, відступи табами (`.editorconfig`).
-- Нова логіка плагіна — з тестами в `tests/Unit` (мокай WP через Brain Monkey).
-- Перед комітом лінтери запускає git-хук `.githooks/pre-commit` (вмикається через `npm install` або `npm run prepare`). Обходити `--no-verify` не можна.
-- Один коміт = одна мінімальна змістовна зміна; повідомлення — Conventional Commits, пояснює що й навіщо.
-- Ніколи не комітити `.env` і секрети.
+## Rules
+- Language: everything in the repository is English - code, comments, docs, agents, skills, commit messages. User-facing strings have English source text; Ukrainian lives in `languages/*.po` (theme: `uk.po`, plugin: `comp-net-core-uk.po`). Site content written to the database (menus, categories, demo products) is Ukrainian because the default site language is Ukrainian. Only the chat with the project owner is in Ukrainian.
+- Style: WordPress Coding Standards, tab indentation (`.editorconfig`).
+- New plugin logic comes with tests in `tests/Unit` (mock WP through Brain Monkey).
+- The `.githooks/pre-commit` git hook runs the linters before a commit (enabled by `npm install` or `npm run prepare`). Never bypass it with `--no-verify`.
+- One commit = one minimal meaningful change; Conventional Commits, explaining what and why.
+- Never commit `.env` or secrets.

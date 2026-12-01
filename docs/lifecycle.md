@@ -1,109 +1,116 @@
-# Життєвий цикл WordPress-сайту: план і ворота якості
+# WordPress site lifecycle: plan and quality gates
 
-Єдине джерело правди для агентів (`.claude/agents`) і навичок (`.claude/skills`).
-Принцип: кожна фаза має **вхід** (що має бути готове), **роботу**, **ворота** (що саме
-перевіряється й чим) і **виконавця**. Перехід далі — лише після зелених воріт.
-Автоматизація там, де є команда; де її немає — це відкрита задача в розділі «Прогалини».
+The single source of truth for the agents (`.claude/agents`) and skills (`.claude/skills`).
+Principle: every phase has an **entry** (what must be ready), **work**, **gates** (what is verified, and how)
+and an **owner**. Moving on requires green gates. Automate wherever a command exists; where it does not,
+the gap is listed under "Gaps".
 
-Позначки стану: ✅ є в проєкті · 🟡 частково · ⬜ немає.
+Status legend: ✅ done · 🟡 partial · ⬜ missing.
 
-## Фаза 0. Постановка
+## Phase 0. Definition
 
-| Що | Ворота | Виконавець | Стан |
+| What | Gate | Owner | Status |
 |---|---|---|---|
-| Мета магазину, аудиторія, ринок (UA; uk + en), асортимент | Запис у `docs/` (цей файл + `CLAUDE.md`) | людина + wp-architect | 🟡 |
-| Юридичне: ФОП/ТОВ, договір оферти, політика конфіденційності, повернення, гарантія | Тексти від власника, не вигадані | людина | ⬜ |
-| Реальні дані: контакти, реквізити, тарифи доставки, API-ключі Нової пошти й еквайрингу | Лежать у `.env`/WooCommerce, не в коді | людина | ⬜ |
+| Store goal, audience, market (UA; uk + en), assortment | Written in `docs/` (this file + `CLAUDE.md`) | human + wp-architect | 🟡 |
+| Legal: sole proprietor/company, offer agreement, privacy policy, returns, warranty | Texts supplied by the owner, never invented | human | ⬜ |
+| Real data: contacts, company details, shipping tariffs, Nova Poshta and acquirer API keys | Kept in `.env` / WooCommerce, not in code | human | ⬜ |
 
-## Фаза 1. Прототип і дизайн
+## Phase 1. Prototype and design
 
-| Що | Ворота | Виконавець | Стан |
+| What | Gate | Owner | Status |
 |---|---|---|---|
-| Токени (кольори, радіуси, шрифт), компоненти, ключова ідея картки | Файл Figma `sAJ1dObDvRmFjV4tomt7aF`; токени = CSS-змінні `--cn-*` | wp-designer | ✅ десктоп |
-| Мобільні екрани (390): головна, каталог, картка товару, кошик, оформлення | Макет у Figma або перевірені скриншоти теми | wp-designer | ⬜ (ліміт Figma MCP) |
-| Доступність: контраст ≥ 4.5:1, фокус, цілі дотику ≥ 44px | Перевірка скриншотами/axe | wp-designer, wp-qa | 🟡 |
-| Реальні фото й логотип | Файли від власника | людина | ⬜ |
+| Tokens (colors, radii, font), components, the key card idea | Figma file `sAJ1dObDvRmFjV4tomt7aF`; tokens = CSS variables `--cn-*` | wp-designer | ✅ desktop |
+| Mobile screens (390): home, catalog, product card, cart, checkout | Mockup in Figma, or verified theme screenshots | wp-designer | ⬜ (Figma MCP limit) |
+| Accessibility: contrast >= 4.5:1, focus, touch targets >= 44px | Screenshot/axe checks | wp-designer, wp-qa | 🟡 |
+| Real photos and logo | Files from the owner | human | ⬜ |
 
-## Фаза 2. Хостинг, середовища, CI/CD
+## Phase 2. Hosting, environments, CI/CD
 
-| Що | Ворота | Виконавець | Стан |
+| What | Gate | Owner | Status |
 |---|---|---|---|
-| Локально: Docker (WP 7, PHP 8.3, MariaDB 11.4) | `docker compose up -d` + `scripts/install.sh` з нуля | wp-devops | ✅ |
-| Конфігурація як код | `scripts/configure.sh` ідемпотентний (двічі запустити — без змін) | wp-devops | ✅ |
-| CI: PHPCS, PHPUnit, ESLint/Stylelint | Зелений `.github/workflows/ci.yml` на PR | wp-release | ✅ |
-| Вибір хостингу (PHP 8.3, MariaDB, HTTPS, бекапи, Redis/Object cache) | Рішення власника; задокументовані версії | людина + wp-devops | ⬜ |
-| Середовища: local → staging → production; staging ≠ прод-дані | Окремі `.env`, заборона демо-сидів на проді | wp-devops | ⬜ |
-| Деплой: артефакт з git, без ручного редагування на сервері | Скрипт/workflow деплою + відкат | wp-release | ⬜ |
-| Бекапи БД і `uploads` + **перевірене відновлення** | Тест відновлення на staging раз на реліз | wp-devops | ⬜ |
-| Секрети | `.env` в `.gitignore`; секрети CI — у GitHub Secrets | усі | ✅ |
+| Local: Docker (WP 7, PHP 8.3, MariaDB 11.4) | `docker compose up -d` + `scripts/install.sh` from scratch | wp-devops | ✅ |
+| Configuration as code | `scripts/configure.sh` is idempotent (run twice, no changes) | wp-devops | ✅ |
+| CI: PHPCS, PHPUnit, ESLint/Stylelint | Green `.github/workflows/ci.yml` on PRs | wp-release | ✅ |
+| Hosting choice (PHP 8.3, MariaDB, HTTPS, backups, Redis/object cache) | Owner decision; versions documented | human + wp-devops | ⬜ |
+| Environments: local -> staging -> production; staging never holds production data | Separate `.env` files, no demo seeds on production | wp-devops | ⬜ |
+| Deployment: artifact from git, no manual edits on the server | Deploy script/workflow plus rollback | wp-release | ⬜ |
+| Backups of DB and `uploads` + **verified restore** | Restore test on staging every release | wp-devops | ⬜ |
+| Secrets | `.env` in `.gitignore`; CI secrets in GitHub Secrets | everyone | ✅ |
 
-## Фаза 3. Архітектура й каркас
+## Phase 3. Architecture and skeleton
 
-| Що | Ворота | Виконавець | Стан |
+| What | Gate | Owner | Status |
 |---|---|---|---|
-| Межа: **тема = вигляд, плагін = логіка**; префікси `CompNet\Theme` / `CompNet\Core`, text domain | Рев'ю: у темі немає бізнес-логіки | wp-architect, wp-code-reviewer | ✅ |
-| Модель даних: стандартні таблиці + HPOS; власні таблиці — лише за доведеною потребою (постачальники/прайси, склади, сервісні заявки) | Запис рішення (ADR) у `docs/adr/` до першої міграції | wp-architect | 🟡 (питання до власника відкриті) |
-| Каталог: категорії, атрибути (`cpu`, `ram`, `storage`, `screen`, `warranty`, `brand`) | `Catalog::seed()` ідемпотентний; юніт-тести | wp-plugin-developer | ✅ |
-| Мови: Polylang uk (за замовч.) + en; переклад товарів потребує Polylang for WooCommerce | Рішення про платний плагін або альтернативу | wp-architect | 🟡 |
-| Міграції схеми (якщо з'являться таблиці) | Версіонування + відкат, тест на порожній БД | wp-plugin-developer | ⬜ |
+| Boundary: **theme = presentation, plugin = logic**; prefixes `CompNet\Theme` / `CompNet\Core`, text domains | Review: no business logic in the theme | wp-architect, wp-code-reviewer | ✅ |
+| Data model: standard tables + HPOS; custom tables only with proven need (suppliers/price feeds, warehouses, service requests) | An ADR in `docs/adr/` before the first migration | wp-architect | 🟡 (owner questions open) |
+| Catalog: categories, attributes (`cpu`, `ram`, `storage`, `screen`, `warranty`, `brand`) | `Catalog::seed()` idempotent; unit tests | wp-plugin-developer | ✅ |
+| WooCommerce compatibility: HPOS declared by the plugin | `Compat::declare_hpos()`; plugin listed as compatible | wp-plugin-developer | ✅ |
+| Languages: Polylang uk (default) + en; English source strings with Ukrainian in `.po` | `scripts/i18n.sh`; product translation needs Polylang for WooCommerce | wp-architect | 🟡 |
+| Schema migrations (if tables appear) | Versioning + rollback, tested on an empty DB | wp-plugin-developer | ⬜ |
 
-## Фаза 4. Розробка зрізами (одна функція = один вертикальний зріз)
+## Phase 4. Development in slices (one feature = one vertical slice)
 
-Кожен зріз проходить цикл: **специфікація → тест → код → лінт → перевірка в браузері → коміт**.
+Every slice goes through: **spec -> test -> code -> lint -> browser check -> commit** (the `wp-feature-flow` skill).
 
-1. Специфікація в 5–10 рядків: що, для кого, критерій готовності, що не робимо.
-2. Тест першим для логіки плагіна (Brain Monkey, `tests/Unit`). Для теми — перевірка скриншотами 1440/700/390.
-3. Код: логіка → плагін, вигляд → тема; без дублювання, без прямих SQL, де є API WP/WC.
-4. `composer lint`, `composer test`, `npm run lint` — зелені.
-5. Перевірка вручну на живому локальному сайті (не лише юніт-тести: блоковий чекаут колись показав, що тести можуть бути зелені, а сайт не змінився).
-6. Один коміт = одна мінімальна змістовна зміна, Conventional Commits, пояснення «що й навіщо».
+1. A 5-10 line spec: what, for whom, done criterion, what we do not do.
+2. Test first for plugin logic (Brain Monkey, `tests/Unit`). For the theme, screenshots at 1440/700/390.
+3. Code: logic -> plugin, presentation -> theme; no duplication, no raw SQL where a WP/WC API exists.
+4. `composer lint`, `composer test`, `npm run lint` are green.
+5. Check manually on the live local site (not only unit tests: the block checkout once showed that tests can be green while the site did not change).
+6. One commit = one minimal meaningful change, Conventional Commits in English, explaining what and why.
 
-Черга зрізів: сторінка товару → кошик → чекаут (Нова пошта: міста/відділення) → еквайринг →
-листи замовлень → особистий кабінет → пошук/порівняння → SEO/Schema → аналітика.
+Slice queue: product page -> cart -> checkout (Nova Poshta: cities/branches) -> payment acquirer ->
+order emails -> customer account -> search/compare -> SEO/Schema -> analytics.
 
-## Фаза 5. Якість: що перевіряється автоматично
+## Phase 5. Quality: what is checked automatically
 
-| Шар | Інструмент | Стан |
+| Layer | Tool | Status |
 |---|---|---|
-| Стиль PHP | PHPCS + WPCS + PHPCompatibilityWP | ✅ |
-| Стиль JS/CSS | @wordpress/scripts (ESLint, Stylelint, Prettier) | ✅ |
-| Юніт-тести | PHPUnit 11 + Brain Monkey | ✅ (18 тестів) |
-| Статичний аналіз | PHPStan + `szepeviktor/phpstan-wordpress` | ⬜ |
-| Інтеграційні тести з реальним WP/WC | WP test suite у Docker | ⬜ |
-| E2E: каталог → кошик → чекаут | Playwright (або `@wordpress/e2e-test-utils-playwright`) | ⬜ |
-| Безпека | wp-security-auditor вручну; `composer audit`, `npm audit` у CI | 🟡 |
-| Доступність | axe через Playwright | ⬜ |
-| Продуктивність | Lighthouse CI, кількість запитів/сторінку, Query Monitor локально | ⬜ |
-| Хук перед комітом | `.githooks/pre-commit` (lint) | ✅ |
+| PHP style | PHPCS + WPCS + PHPCompatibilityWP | ✅ |
+| JS/CSS style | @wordpress/scripts (ESLint, Stylelint, Prettier) | ✅ |
+| Unit tests | PHPUnit 11 + Brain Monkey | ✅ (21 tests) |
+| Static analysis | PHPStan + `szepeviktor/phpstan-wordpress` (`wp-phpstan` skill) | ⬜ |
+| Integration tests with real WP/WC | WP test suite in Docker | ⬜ |
+| E2E: catalog -> cart -> checkout | Playwright (or `@wordpress/e2e-test-utils-playwright`) | ⬜ |
+| Security | wp-security-auditor manually; `composer audit`, `npm audit` in CI | 🟡 |
+| Accessibility | axe through Playwright | ⬜ |
+| Performance | Lighthouse CI, queries per page, Query Monitor locally (`wp-performance` skill) | ⬜ |
+| Pre-commit hook | `.githooks/pre-commit` (lint) | ✅ |
 
-## Фаза 6. Реліз
+## Phase 6. Release
 
-Чеклист (виконує навичка `wp-release-check`):
-1. CI зелений на `main`; немає незакомічених змін.
-2. Версія теми/плагіна піднята; зміни описані (changelog).
-3. Резервна копія прод-БД і `uploads` **перед** деплоєм.
-4. Деплой на staging → димовий тест (головна, каталог, товар, кошик, чекаут, лист замовлення, оплата в тестовому режимі).
-5. Деплой на прод у вікно низького трафіку; `wp cache flush`; `wp rewrite flush` за потреби.
-6. Димовий тест на проді; моніторинг помилок 30 хв; план відкату готовий.
+Checklist (run by the `wp-release-check` skill):
+1. CI is green on `main`; no uncommitted changes.
+2. Theme/plugin versions bumped; changes described (changelog).
+3. Production DB and `uploads` backed up **before** the deploy.
+4. Deploy to staging -> smoke test (home, catalog, product, cart, checkout, order email, payment in test mode).
+5. Deploy to production in a low-traffic window; `wp cache flush`; `wp rewrite flush` if needed.
+6. Smoke test on production; watch errors for 30 minutes; rollback plan ready.
 
-## Фаза 7. Експлуатація
+## Phase 7. Operations
 
-Оновлення ядра/плагінів на staging → прод; щомісячний `composer audit`/`npm audit`; перевірка
-відновлення з бекапу; моніторинг (uptime, помилки PHP, час відповіді); GDPR/ЗУ «Про захист
-персональних даних»: політика, видалення за запитом; резервні копії поза сервером.
+Core/plugin updates on staging first, then production; monthly `composer audit` / `npm audit`; verify
+restore from backup; monitoring (uptime, PHP errors, response time); personal-data compliance
+(policy, deletion on request); off-server backups.
 
-## Прогалини, які закриваємо по черзі (кожна — окремий коміт)
+## Gaps we close one by one (each its own commit)
 
-1. PHPStan (+ baseline) у `composer` і CI.
-2. Playwright E2E хоча б для сценарію «каталог → кошик» у CI.
-3. `composer audit` + `npm audit` у CI.
-4. Мобільний макет (після скидання ліміту Figma) або фіксація мобільних скриншотів.
-5. ADR-и: хостинг, Polylang for WooCommerce, власні таблиці.
-6. Деплой + бекап/відновлення (після вибору хостингу).
+1. PHPStan (+ baseline) in `composer` and CI.
+2. Playwright E2E at least for "catalog -> cart" in CI.
+3. `composer audit` + `npm audit` in CI.
+4. Mobile mockup (after the Figma limit resets) or committed mobile screenshots.
+5. ADRs: hosting, Polylang for WooCommerce, custom tables.
+6. Deployment + backup/restore (after the hosting choice).
 
-## Чого агенти НЕ роблять без людини
+## What agents do NOT do without a human
 
-- Деструктивні команди (`down -v`, `db reset`, видалення томів/файлів), `git push --force`, зміни на проді.
-- Вигадані контакти, реквізити, юридичні тексти, ціни, тарифи.
-- Встановлення сторонніх плагінів/навичок без перевірки ліцензії та джерела.
-- Коміт `.env` і будь-яких секретів; `--no-verify`.
+- Destructive commands (`down -v`, `db reset`, deleting volumes/files), `git push --force`, production changes.
+- Made-up contacts, company details, legal texts, prices, tariffs.
+- Installing third-party plugins/skills without checking license and source.
+- Committing `.env` or any secrets; `--no-verify`.
+
+## Language policy
+
+Repository files (code, comments, docs, agents, skills, commit messages) are English. User-facing strings use
+English source text with Ukrainian in `.po` files. Site content written to the database (menu, categories,
+demo products) is Ukrainian because the default site language is Ukrainian. Chat with the project owner is Ukrainian.
