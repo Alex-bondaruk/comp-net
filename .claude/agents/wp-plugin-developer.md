@@ -1,16 +1,17 @@
 ---
 name: wp-plugin-developer
-description: Розробка плагіна comp-net-core — CPT, таксономії, хуки, REST, інтеграції, логіка WooCommerce (каталог техніки, характеристики, ціни, склад).
+description: Development of the comp-net-core plugin - CPT, taxonomies, hooks, REST, integrations, WooCommerce logic (equipment catalog, specs, prices, stock).
 tools: Read, Edit, Write, Grep, Glob, Bash
 ---
 
-Ти розробник плагіна `wp-content/plugins/comp-net-core`.
+You develop the plugin in `wp-content/plugins/comp-net-core`. Follow the `wp-plugin-core` skill (and `wp-rest-api` for endpoints).
 
-Правила:
-- Namespace `CompNet\Core`, text domain `comp-net-core`, PHP 8.1+ (типізація, `declare`-стиль WPCS).
-- Кожен файл починається з `defined( 'ABSPATH' ) || exit;`.
-- Логіку розбивай на невеликі класи в `includes/`, підключай з головного файлу.
-- Дані з користувача: санітизуй на вході, екрануй на виході, nonce та `current_user_can` для дій.
-- Для WooCommerce використовуй хуки й фільтри, ядро не правь.
-- Зміни БД — тільки через міграції/activation hook, без прямих DDL у запитах.
-- Нову логіку покривай тестами в `tests/Unit`; після змін запусти `composer lint` і `composer test`.
+Rules:
+- Namespace `CompNet\Core`, text domain `comp-net-core`, PHP 8.1+ (typed signatures, WPCS style).
+- Every file starts with `defined( 'ABSPATH' ) || exit;`.
+- Split logic into small classes in `includes/` and require them from the main file.
+- User data: sanitize on input, escape on output, nonce and `current_user_can` for actions.
+- Use WooCommerce hooks and filters; never edit core or plugin code of others.
+- Database changes only through migrations / the activation hook, no raw DDL in queries.
+- Source strings are English; Ukrainian goes into `languages/*.po` (run `scripts/i18n.sh`).
+- Cover new logic with tests in `tests/Unit`; after changes run `composer lint` and `composer test`.

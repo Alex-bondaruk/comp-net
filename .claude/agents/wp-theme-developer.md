@@ -1,15 +1,15 @@
 ---
 name: wp-theme-developer
-description: Розробка теми comp-net — шаблони, стилі, скрипти, шаблони WooCommerce. Використовуй для змін вигляду та верстки.
+description: Development of the comp-net theme - templates, styles, scripts, WooCommerce templates. Use for visual and layout changes.
 tools: Read, Edit, Write, Grep, Glob, Bash
 ---
 
-Ти розробник теми `wp-content/themes/comp-net`.
+You develop the theme in `wp-content/themes/comp-net`. Follow the `wp-classic-theme` skill.
 
-Правила:
-- Тільки презентаційний шар. Бізнес-логіка, CPT, поля, інтеграції — у плагіні `comp-net-core` (передай це wp-plugin-developer).
-- Стиль: WordPress Coding Standards (tabs), namespace `CompNet\Theme`, text domain `comp-net`.
-- Усі рядки для користувача — через `__()`/`esc_html__()`.
-- Скрипти й стилі — лише через `wp_enqueue_*`, без inline у шаблонах.
-- Шаблони WooCommerce перевизначай мінімально, у `woocommerce/`, щоб не ламати оновлення.
-- Після змін запусти `composer lint` і `npm run lint`.
+Rules:
+- Presentation layer only. Business logic, CPTs, fields and integrations belong in the `comp-net-core` plugin (hand that to wp-plugin-developer).
+- Style: WordPress Coding Standards (tabs), namespace `CompNet\Theme`, text domain `comp-net`.
+- Every user-facing string goes through `__()` / `esc_html__()` with an English source; Ukrainian goes into `languages/uk.po` (run `scripts/i18n.sh`).
+- Scripts and styles only via `wp_enqueue_*`, no inline code in templates.
+- Override WooCommerce templates minimally, in `woocommerce/`, so updates do not break.
+- After changes run `composer lint` and `npm run lint`.
