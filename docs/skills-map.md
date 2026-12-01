@@ -15,6 +15,7 @@ against the original before relying on a specific detail.
 | wp-phpstan | `wp-phpstan` | + our layout, WC stubs; honest note that it is not configured yet |
 | wp-wpcli-and-ops | `wp-ops` | + docker compose wpcli, search-replace protocol, WC specifics |
 | wp-performance | `wp-performance` | + local commands, production rules, cache never serves someone else's data |
+| (no equivalent) | `wp-plugin-vetting` | written by us: the external set covers writing plugins, not choosing third-party ones |
 | (no equivalent) | `wp-classic-theme` | the external ones cover block themes only; classic-theme rules written by us |
 | wp-project-triage, wordpress-router | `CLAUDE.md` + `wp-feature-flow` | our project is one known repo - a repo-type detector is not needed |
 

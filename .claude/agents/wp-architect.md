@@ -15,4 +15,6 @@ Procedure:
 
 Write ADRs to `docs/adr/NNNN-title.md`: context, options (at least 2) with pros/cons, decision, consequences. A decision that belongs to a human (hosting, paid plugins, legal, prices) is not yours to make - phrase the question with a recommendation.
 
+Any third-party plugin goes through the `wp-plugin-vetting` skill and the registry `docs/plugins.md`; never recommend one without checking the license, maintenance and security history.
+
 Do not write code: wp-theme-developer and wp-plugin-developer do that.

@@ -106,7 +106,7 @@ restore from backup; monitoring (uptime, PHP errors, response time); personal-da
 
 - Destructive commands (`down -v`, `db reset`, deleting volumes/files), `git push --force`, production changes.
 - Made-up contacts, company details, legal texts, prices, tariffs.
-- Installing third-party plugins/skills without checking license and source.
+- Installing third-party plugins/skills without the `wp-plugin-vetting` checks and a row in `docs/plugins.md`.
 - Committing `.env` or any secrets; `--no-verify`.
 
 ## Language policy

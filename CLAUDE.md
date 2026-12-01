@@ -6,7 +6,8 @@ Online store for computer equipment: WordPress + WooCommerce, PHP 8.1+.
 - `wp-content/themes/comp-net` - theme (presentation only), namespace `CompNet\Theme`, domain `comp-net`
 - `wp-content/plugins/comp-net-core` - business logic, namespace `CompNet\Core`, domain `comp-net-core`
 - `.claude/agents` - subagents (architect, designer, theme/plugin-developer, code-reviewer, security-auditor, qa, devops, release)
-- `.claude/skills` - skills: `wp-feature-flow` (every new feature), `wp-release-check` (release), `wp-plugin-core`, `wp-classic-theme`, `wp-rest-api`, `wp-phpstan`, `wp-ops`, `wp-performance`; source map in `docs/skills-map.md`
+- `.claude/skills` - skills: `wp-feature-flow` (every new feature), `wp-release-check` (release), `wp-plugin-core`, `wp-classic-theme`, `wp-rest-api`, `wp-phpstan`, `wp-ops`, `wp-performance`, `wp-plugin-vetting` (before any third-party plugin); source map in `docs/skills-map.md`
+- `docs/plugins.md` - plugin registry (only listed plugins may be installed); versions pinned in `scripts/plugins.sh`
 - `docs/lifecycle.md` - site lifecycle plan and quality gates; start every new task there
 
 ## Commands
