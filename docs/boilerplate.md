@@ -1,6 +1,6 @@
 # Reusing this repository as a base for new WordPress + WooCommerce stores
 
-Status: **Proposed plan** (nothing below is automated yet). Goal: start the next store from the process, agents,
+Status: **In progress.** The owner chose a separate private template repository `wp-store-base` with an empty minimal skeleton; it was built locally at `../wp-store-base` and verified (init script, static checks, full install and E2E on a renamed copy). Publishing it to GitHub is pending (owner creates the empty private repository). Goal: start the next store from the process, agents,
 skills, specs, tooling and CI built here, and change only what is store-specific (design, plugins, structure, content).
 
 ## Layers
