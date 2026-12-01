@@ -34,6 +34,9 @@ final class SpecsTest extends TestCase {
 		return array_column( $rows, 'label' );
 	}
 
+	/**
+	 * Spec S0001-AC4: At most four rows, warranty last.
+	 */
 	public function test_full_set_keeps_four_rows_with_warranty_last(): void {
 		$rows = Specs::loop_rows( $this->laptop() );
 
@@ -58,6 +61,9 @@ final class SpecsTest extends TestCase {
 		$this->assertSame( array( 'Processor', 'Storage', 'Screen', 'Warranty' ), $this->labels( Specs::loop_rows( $specs ) ) );
 	}
 
+	/**
+	 * Spec S0001-AC5: No warranty frees the slot for a primary spec.
+	 */
 	public function test_without_warranty_uses_all_slots_for_primary(): void {
 		$specs = $this->laptop();
 		unset( $specs['warranty'] );
@@ -70,6 +76,9 @@ final class SpecsTest extends TestCase {
 		$this->assertSame( 'Warranty', Specs::loop_rows( $this->laptop(), 2 )[1]['label'] );
 	}
 
+	/**
+	 * Spec S0001-AC6: No specs gives no rows.
+	 */
 	public function test_no_specs_gives_no_rows(): void {
 		$this->assertSame( array(), Specs::loop_rows( array() ) );
 	}
