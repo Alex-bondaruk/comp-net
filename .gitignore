@@ -19,3 +19,7 @@ wp-content/upgrade/
 *.log
 .phpcs-cache
 .phpunit.cache/
+
+# Playwright
+test-results/
+playwright-report/
