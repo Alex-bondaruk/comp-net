@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 set -a; . ./.env; set +a
+. scripts/plugins.sh
 
 wp() { docker compose run --rm -T wpcli wp "$@"; }
 
@@ -20,8 +21,10 @@ wp core install --url="$WP_URL" --title="Comp-Net" \
 wp language core install uk --activate
 wp option update timezone_string "Europe/Kyiv"
 wp rewrite structure '/%postname%/' --hard
-wp plugin install woocommerce --activate
+wp plugin install woocommerce --version="$WOOCOMMERCE_VERSION" --activate
 wp language plugin install woocommerce uk
+# Bundled sample plugins we do not use: unused code is attack surface.
+wp plugin delete akismet hello
 wp theme activate comp-net
 wp plugin activate comp-net-core
 

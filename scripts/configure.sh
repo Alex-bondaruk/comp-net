@@ -3,10 +3,11 @@
 # Usage: scripts/configure.sh  (after scripts/install.sh)
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. scripts/plugins.sh
 
 wp() { docker compose run --rm -T wpcli wp "$@"; }
 
-wp plugin install polylang --activate
+wp plugin install polylang --version="$POLYLANG_VERSION" --activate
 wp eval-file - < scripts/setup-languages.php
 
 # Store settings: Ukraine, hryvnia, cash on delivery.
