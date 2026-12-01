@@ -81,3 +81,35 @@ jobs:
       - name: npm advisories, dev tooling (informational)
         run: npm audit
         continue-on-error: true
+
+  e2e:
+    name: E2E (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      E2E_BASE_URL: http://localhost:8080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Throwaway CI credentials; the stack lives only for this job.
+      - name: Prepare environment file
+        run: cp .env.example .env
+      - name: Start the stack
+        run: docker compose up -d --wait
+      - name: Install WordPress and WooCommerce
+        run: scripts/install.sh
+      - name: Seed demo products
+        run: scripts/seed-demo.sh
+      - run: npm run test:e2e
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7

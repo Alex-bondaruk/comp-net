@@ -17,6 +17,7 @@ Online store for computer equipment: WordPress + WooCommerce, PHP 8.1+.
 - `docker compose run --rm wpcli wp <cmd>` - WP-CLI
 - `composer lint` / `composer lint:fix` - PHP style; `composer test` - PHPUnit (unit, Brain Monkey); `composer phpstan` - static analysis (level 5)
 - `npm install`, `npm run lint` / `npm run format` - JS/CSS style
+- `npm run test:e2e` - Playwright E2E against the running local site (needs demo products; `E2E_BASE_URL` overrides the URL; first `npx playwright install chromium`)
 
 ## Rules
 - Language: everything in the repository is English - code, comments, docs, agents, skills, commit messages. User-facing strings have English source text; Ukrainian lives in `languages/*.po` (theme: `uk.po`, plugin: `comp-net-core-uk.po`). Site content written to the database (menus, categories, demo products) is Ukrainian because the default site language is Ukrainian. Only the chat with the project owner is in Ukrainian.
