@@ -1,6 +1,6 @@
 <?php
 /**
- * Інтеграція з WooCommerce: обгортки сторінок і бічна панель фільтрів.
+ * WooCommerce integration: page wrappers and the filters sidebar.
  *
  * @package CompNet
  */
@@ -9,12 +9,12 @@ namespace CompNet\Theme;
 
 defined( 'ABSPATH' ) || exit;
 
-// Прибираємо стандартні обгортки WooCommerce, підставляємо власні.
+// Remove the default WooCommerce wrappers and add our own.
 remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
 remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
 
 /**
- * Відкриває контейнер сторінки магазину.
+ * Opens the shop page container.
  */
 function shop_wrapper_start(): void {
 	echo '<div class="cn-container cn-shop"><main class="cn-shop__main">';
@@ -22,7 +22,7 @@ function shop_wrapper_start(): void {
 add_action( 'woocommerce_before_main_content', __NAMESPACE__ . '\shop_wrapper_start', 10 );
 
 /**
- * Закриває основну колонку.
+ * Closes the main column.
  */
 function shop_main_end(): void {
 	echo '</main>';
@@ -30,7 +30,7 @@ function shop_main_end(): void {
 add_action( 'woocommerce_after_main_content', __NAMESPACE__ . '\shop_main_end', 10 );
 
 /**
- * Закриває контейнер після бічної панелі (хук викликається завжди).
+ * Closes the container after the sidebar (the hook always fires).
  */
 function shop_wrapper_end(): void {
 	echo '</div>';
@@ -38,13 +38,13 @@ function shop_wrapper_end(): void {
 add_action( 'woocommerce_sidebar', __NAMESPACE__ . '\shop_wrapper_end', 20 );
 
 /**
- * Реєструє бічну панель із фільтрами каталогу.
+ * Registers the sidebar holding the catalog filters.
  */
 function register_shop_sidebar(): void {
 	register_sidebar(
 		array(
 			'id'            => 'shop-filters',
-			'name'          => __( 'Фільтри магазину', 'comp-net' ),
+			'name'          => __( 'Shop filters', 'comp-net' ),
 			'before_widget' => '<section class="cn-filter %2$s">',
 			'after_widget'  => '</section>',
 			'before_title'  => '<h2 class="cn-filter__title">',
@@ -55,9 +55,9 @@ function register_shop_sidebar(): void {
 add_action( 'widgets_init', __NAMESPACE__ . '\register_shop_sidebar' );
 
 /**
- * Оновлює лічильник кошика в шапці після додавання товару (AJAX-фрагмент).
+ * Refreshes the header cart counter after adding a product (AJAX fragment).
  *
- * @param array<string, string> $fragments Фрагменти WooCommerce.
+ * @param array<string, string> $fragments WooCommerce fragments.
  * @return array<string, string>
  */
 function cart_count_fragment( array $fragments ): array {
@@ -70,8 +70,8 @@ function cart_count_fragment( array $fragments ): array {
 add_filter( 'woocommerce_add_to_cart_fragments', __NAMESPACE__ . '\cart_count_fragment' );
 
 /**
- * Виводить таблицю характеристик у картці товару в списку.
- * Вибір рядків робить плагін (Specs); без нього таблиці немає.
+ * Prints the spec table in a product card in listings.
+ * The plugin (Specs) chooses the rows; without it there is no table.
  */
 function loop_specs(): void {
 	global $product;
@@ -107,9 +107,9 @@ function loop_specs(): void {
 add_action( 'woocommerce_after_shop_loop_item_title', __NAMESPACE__ . '\loop_specs', 6 );
 
 /**
- * Адреса категорії товарів за slug; якщо категорії немає — сторінка магазину.
+ * Product category URL by slug; falls back to the shop page when the category is missing.
  *
- * @param string $slug Slug категорії.
+ * @param string $slug Category slug.
  * @return string
  */
 function category_link( string $slug ): string {

@@ -1,6 +1,6 @@
 <?php
 /**
- * Головна сторінка магазину. Розмітка секцій — у inc/home.php.
+ * Store home page. Section markup lives in inc/home.php.
  *
  * @package CompNet
  */

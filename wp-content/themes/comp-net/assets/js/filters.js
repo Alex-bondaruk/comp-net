@@ -1,6 +1,6 @@
 /**
- * На вузьких екранах панель фільтрів згорнута, щоб не закривати товари.
- * Без JS панель лишається відкритою.
+ * On narrow screens the filters panel is collapsed so it does not cover the products.
+ * Without JS the panel stays open.
  */
 ( function () {
 	const panel = document.querySelector( '.cn-shop__filters' );

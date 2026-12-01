@@ -1,6 +1,6 @@
 <?php
 /**
- * Резервний шаблон теми.
+ * Fallback theme template.
  *
  * @package CompNet
  */

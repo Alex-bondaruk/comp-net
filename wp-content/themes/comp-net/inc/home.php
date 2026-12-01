@@ -1,6 +1,6 @@
 <?php
 /**
- * Секції головної сторінки.
+ * Home page sections.
  *
  * @package CompNet
  */
@@ -10,35 +10,35 @@ namespace CompNet\Theme;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Hero із плитками завдань.
+ * Hero with task tiles.
  */
 function render_hero(): void {
 	$tasks = array(
 		array(
-			'title'    => __( 'Офіс', 'comp-net' ),
-			'text'     => __( 'Ноутбуки та системні блоки для документів, пошти й браузера', 'comp-net' ),
+			'title'    => __( 'Office', 'comp-net' ),
+			'text'     => __( 'Laptops and desktops for documents, email and browsing', 'comp-net' ),
 			'category' => 'desktops',
 		),
 		array(
-			'title'    => __( 'Навчання', 'comp-net' ),
-			'text'     => __( 'Ноутбуки для лекцій, онлайн-занять і домашніх завдань', 'comp-net' ),
+			'title'    => __( 'Study', 'comp-net' ),
+			'text'     => __( 'Laptops for lectures, online classes and homework', 'comp-net' ),
 			'category' => 'laptops',
 		),
 		array(
-			'title'    => __( 'Ігри', 'comp-net' ),
-			'text'     => __( 'Потужні процесори й багато пам\'яті для сучасних ігор', 'comp-net' ),
+			'title'    => __( 'Gaming', 'comp-net' ),
+			'text'     => __( 'Powerful processors and plenty of memory for modern games', 'comp-net' ),
 			'category' => 'components',
 		),
 		array(
-			'title'    => __( 'Графіка й відео', 'comp-net' ),
-			'text'     => __( 'Швидкі накопичувачі та обсяг пам\'яті для монтажу', 'comp-net' ),
+			'title'    => __( 'Graphics and video', 'comp-net' ),
+			'text'     => __( 'Fast storage and plenty of memory for editing', 'comp-net' ),
 			'category' => 'components',
 		),
 	);
 	?>
 	<section class="cn-container cn-hero">
-		<h1 class="cn-hero__title"><?php esc_html_e( 'Підберіть техніку за завданням', 'comp-net' ); ?></h1>
-		<p class="cn-hero__lead"><?php esc_html_e( 'Порівнюйте процесор, пам\'ять і гарантію одним поглядом. Доставка Новою поштою по всій Україні.', 'comp-net' ); ?></p>
+		<h1 class="cn-hero__title"><?php esc_html_e( 'Choose your gear by task', 'comp-net' ); ?></h1>
+		<p class="cn-hero__lead"><?php esc_html_e( 'Compare processor, memory and warranty at a glance. Nova Poshta delivery across Ukraine.', 'comp-net' ); ?></p>
 		<ul class="cn-tasks">
 			<?php foreach ( $tasks as $task ) : ?>
 				<li>
@@ -54,7 +54,7 @@ function render_hero(): void {
 }
 
 /**
- * Плитки категорій.
+ * Category tiles.
  */
 function render_categories(): void {
 	$categories = get_terms(
@@ -70,7 +70,7 @@ function render_categories(): void {
 	}
 	?>
 	<section class="cn-container cn-section">
-		<h2 class="cn-section__title"><?php esc_html_e( 'Категорії', 'comp-net' ); ?></h2>
+		<h2 class="cn-section__title"><?php esc_html_e( 'Categories', 'comp-net' ); ?></h2>
 		<ul class="cn-cats">
 			<?php foreach ( $categories as $category ) : ?>
 				<?php $thumb_id = (int) get_term_meta( $category->term_id, 'thumbnail_id', true ); ?>
@@ -93,7 +93,7 @@ function render_categories(): void {
 }
 
 /**
- * Добірка ноутбуків тими самими картками, що й у каталозі.
+ * Laptop selection using the same cards as the catalog.
  */
 function render_featured(): void {
 	if ( ! function_exists( 'WC' ) || ! term_exists( 'laptops', 'product_cat' ) ) {
@@ -102,8 +102,8 @@ function render_featured(): void {
 	?>
 	<section class="cn-container cn-section cn-featured">
 		<div class="cn-section__head">
-			<h2 class="cn-section__title"><?php esc_html_e( 'Ноутбуки', 'comp-net' ); ?></h2>
-			<a class="cn-section__link" href="<?php echo esc_url( category_link( 'laptops' ) ); ?>"><?php esc_html_e( 'Усі ноутбуки', 'comp-net' ); ?></a>
+			<h2 class="cn-section__title"><?php esc_html_e( 'Laptops', 'comp-net' ); ?></h2>
+			<a class="cn-section__link" href="<?php echo esc_url( category_link( 'laptops' ) ); ?>"><?php esc_html_e( 'All laptops', 'comp-net' ); ?></a>
 		</div>
 		<?php echo do_shortcode( '[products category="laptops" limit="4" columns="4"]' ); ?>
 	</section>
@@ -111,21 +111,21 @@ function render_featured(): void {
 }
 
 /**
- * Смуга з перевагами; усе в ній відповідає налаштуванням магазину.
+ * Benefits strip; every claim in it matches the store configuration.
  */
 function render_trust(): void {
 	$items = array(
 		array(
-			'title' => __( 'Доставка Новою поштою', 'comp-net' ),
-			'text'  => __( 'По всій Україні: на відділення або кур\'єром.', 'comp-net' ),
+			'title' => __( 'Nova Poshta delivery', 'comp-net' ),
+			'text'  => __( 'Across Ukraine: to a branch or by courier.', 'comp-net' ),
 		),
 		array(
-			'title' => __( 'Оплата при отриманні', 'comp-net' ),
-			'text'  => __( 'Розраховуйтесь, коли отримаєте замовлення.', 'comp-net' ),
+			'title' => __( 'Pay on delivery', 'comp-net' ),
+			'text'  => __( 'Pay when you receive your order.', 'comp-net' ),
 		),
 		array(
-			'title' => __( 'Гарантія в кожній картці', 'comp-net' ),
-			'text'  => __( 'Термін гарантії видно до покупки, без пошуку в описі.', 'comp-net' ),
+			'title' => __( 'Warranty in every card', 'comp-net' ),
+			'text'  => __( 'The warranty period is visible before you buy, no digging through descriptions.', 'comp-net' ),
 		),
 	);
 	?>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Підключення функцій теми.
+ * Theme functions bootstrap.
  *
  * @package CompNet
  */
@@ -10,7 +10,7 @@ namespace CompNet\Theme;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Реєструє підтримку можливостей теми.
+ * Registers theme supports.
  */
 function setup(): void {
 	load_theme_textdomain( 'comp-net', get_template_directory() . '/languages' );
@@ -21,14 +21,14 @@ function setup(): void {
 
 	register_nav_menus(
 		array(
-			'primary' => __( 'Головне меню', 'comp-net' ),
+			'primary' => __( 'Main menu', 'comp-net' ),
 		)
 	);
 }
 add_action( 'after_setup_theme', __NAMESPACE__ . '\setup' );
 
 /**
- * Підключає стилі теми. Версія — час зміни файла, щоб оновлювався кеш.
+ * Enqueues theme assets. The version is the file mtime so caches refresh on change.
  */
 function enqueue_assets(): void {
 	$path = get_template_directory() . '/assets/css/main.css';

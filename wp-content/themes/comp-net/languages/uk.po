@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comp-Net theme 0.1.0\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: comp-net\n"
+
+msgid "Comp-Net"
+msgstr "Comp-Net"
+
+msgid "Theme for a computer equipment online store."
+msgstr "Тема інтернет-магазину комп'ютерної техніки."
+
+msgid "© %1$s %2$s"
+msgstr "© %1$s %2$s"
+
+msgid "Main menu"
+msgstr "Головне меню"
+
+msgid "Cart"
+msgstr "Кошик"
+
+msgid "Office"
+msgstr "Офіс"
+
+msgid "Laptops and desktops for documents, email and browsing"
+msgstr "Ноутбуки та системні блоки для документів, пошти й браузера"
+
+msgid "Study"
+msgstr "Навчання"
+
+msgid "Laptops for lectures, online classes and homework"
+msgstr "Ноутбуки для лекцій, онлайн-занять і домашніх завдань"
+
+msgid "Gaming"
+msgstr "Ігри"
+
+msgid "Powerful processors and plenty of memory for modern games"
+msgstr "Потужні процесори й багато пам'яті для сучасних ігор"
+
+msgid "Graphics and video"
+msgstr "Графіка й відео"
+
+msgid "Fast storage and plenty of memory for editing"
+msgstr "Швидкі накопичувачі та обсяг пам'яті для монтажу"
+
+msgid "Choose your gear by task"
+msgstr "Підберіть техніку за завданням"
+
+msgid "Compare processor, memory and warranty at a glance. Nova Poshta delivery across Ukraine."
+msgstr "Порівнюйте процесор, пам'ять і гарантію одним поглядом. Доставка Новою поштою по всій Україні."
+
+msgid "Categories"
+msgstr "Категорії"
+
+msgid "Laptops"
+msgstr "Ноутбуки"
+
+msgid "All laptops"
+msgstr "Усі ноутбуки"
+
+msgid "Nova Poshta delivery"
+msgstr "Доставка Новою поштою"
+
+msgid "Across Ukraine: to a branch or by courier."
+msgstr "По всій Україні: на відділення або кур'єром."
+
+msgid "Pay on delivery"
+msgstr "Оплата при отриманні"
+
+msgid "Pay when you receive your order."
+msgstr "Розраховуйтесь, коли отримаєте замовлення."
+
+msgid "Warranty in every card"
+msgstr "Гарантія в кожній картці"
+
+msgid "The warranty period is visible before you buy, no digging through descriptions."
+msgstr "Термін гарантії видно до покупки, без пошуку в описі."
+
+msgid "Shop filters"
+msgstr "Фільтри магазину"
+
+msgid "Filters"
+msgstr "Фільтри"

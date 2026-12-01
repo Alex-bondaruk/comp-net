@@ -1,6 +1,6 @@
 <?php
 /**
- * Шапка сайту: логотип, меню, мови, кошик.
+ * Site header: logo, menu, languages, cart.
  *
  * @package CompNet
  */
@@ -21,7 +21,7 @@
 			<?php bloginfo( 'name' ); ?>
 		</a>
 
-		<nav class="cn-header__nav" aria-label="<?php esc_attr_e( 'Головне меню', 'comp-net' ); ?>">
+		<nav class="cn-header__nav" aria-label="<?php esc_attr_e( 'Main menu', 'comp-net' ); ?>">
 			<?php
 			wp_nav_menu(
 				array(
@@ -53,7 +53,7 @@
 
 			<?php if ( function_exists( 'WC' ) ) : ?>
 				<a class="cn-cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>">
-					<?php esc_html_e( 'Кошик', 'comp-net' ); ?>
+					<?php esc_html_e( 'Cart', 'comp-net' ); ?>
 					<span class="cn-cart__count"><?php echo esc_html( (string) WC()->cart->get_cart_contents_count() ); ?></span>
 				</a>
 			<?php endif; ?>

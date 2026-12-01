@@ -1,4 +1,4 @@
-/* Onest: змінний шрифт 400–800, self-hosted. Ліцензія: assets/fonts/OFL.txt */
+/* Onest: variable font 400-800, self-hosted. License: assets/fonts/OFL.txt */
 @font-face {
 	font-family: Onest;
 	font-style: normal;
@@ -26,7 +26,7 @@
 	unicode-range: u+0000-00ff, u+0131, u+0152-0153, u+02bb-02bc, u+02c6, u+02da, u+02dc, u+0304, u+0308, u+0329, u+2000-206f, u+20ac, u+2122, u+2191, u+2193, u+2212, u+2215, u+feff, u+fffd;
 }
 
-/* Дизайн-токени (джерело: Figma «Comp-Net tokens»). Бренд змінюється тут. */
+/* Design tokens (source: Figma "Comp-Net tokens"). Change the brand here. */
 :root {
 	--cn-ground: #edf0ee;
 	--cn-surface: #fff;
@@ -87,7 +87,7 @@ img {
 	padding-block: 2rem;
 }
 
-/* Шапка */
+/* Header */
 .cn-header {
 	border-bottom: 1px solid var(--cn-line);
 	background: var(--cn-surface);
@@ -193,7 +193,7 @@ img {
 	}
 }
 
-/* Магазин: колонка фільтрів + список товарів */
+/* Shop: filters column + product list */
 .cn-shop {
 	display: grid;
 	gap: var(--cn-gap);
@@ -247,7 +247,7 @@ img {
 	}
 }
 
-/* Узгодження стилів WooCommerce з токенами теми */
+/* Aligning WooCommerce styles with the theme tokens */
 .woocommerce a.button,
 .woocommerce button.button {
 	border-radius: var(--cn-radius-card);
@@ -273,7 +273,7 @@ img {
 	background: var(--cn-surface);
 }
 
-/* Список товарів і картка */
+/* Product list and card */
 .woocommerce ul.products {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -391,7 +391,7 @@ img {
 	color: var(--cn-surface);
 }
 
-/* Фільтри: рядки з чекбоксами */
+/* Filters: checkbox rows */
 .cn-filter {
 	background: var(--cn-surface);
 }
@@ -437,7 +437,7 @@ img {
 	font-weight: 600;
 }
 
-/* Гасимо іконку-хрестик WooCommerce: вибраний пункт — заповнений чекбокс. */
+/* Hide the WooCommerce cross icon: a chosen item is a filled checkbox. */
 .woocommerce .cn-filter li.woocommerce-widget-layered-nav-list__item--chosen a::before {
 	margin: 0;
 	border-color: var(--cn-primary);
@@ -473,7 +473,7 @@ img {
 	font-weight: 600;
 }
 
-/* Головна */
+/* Home */
 .cn-hero {
 	padding-block: 4.5rem 0.5rem;
 }
@@ -633,7 +633,7 @@ img {
 	font-size: 0.9375rem;
 }
 
-/* Підвал */
+/* Footer */
 .cn-footer {
 	margin-top: 0;
 	background: var(--cn-ink);

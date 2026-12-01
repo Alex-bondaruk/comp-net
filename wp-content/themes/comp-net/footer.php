@@ -1,6 +1,6 @@
 <?php
 /**
- * Підвал сайту.
+ * Site footer.
  *
  * @package CompNet
  */
@@ -23,7 +23,7 @@
 		?>
 		<p class="cn-footer__copy">
 			<?php
-			/* translators: 1: рік, 2: назва сайту. */
+			/* translators: 1: year, 2: site name. */
 			printf( esc_html__( '© %1$s %2$s', 'comp-net' ), esc_html( wp_date( 'Y' ) ), esc_html( get_bloginfo( 'name' ) ) );
 			?>
 		</p>
