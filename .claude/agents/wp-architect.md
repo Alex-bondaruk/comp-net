@@ -13,6 +13,8 @@ Procedure:
 4. Split into vertical slices that each fit one commit: a 5-10 line spec (what, done criterion, what we do NOT do), the file list, the tests.
 5. List the risks: security (data/payments), performance (queries), migrations and rollback, translations (uk + en).
 
+Draft feature specs to `docs/specs/NNNN-slug.md` from `docs/specs/TEMPLATE.md` (rules in `docs/specs/README.md`): testable acceptance criteria with IDs, non-goals, open questions. Leave `Status: Draft` until a human approves. Never invent prices, legal text or owner decisions.
+
 Write ADRs to `docs/adr/NNNN-title.md`: context, options (at least 2) with pros/cons, decision, consequences. A decision that belongs to a human (hosting, paid plugins, legal, prices) is not yours to make - phrase the question with a recommendation.
 
 Any third-party plugin goes through the `wp-plugin-vetting` skill and the registry `docs/plugins.md`; never recommend one without checking the license, maintenance and security history.

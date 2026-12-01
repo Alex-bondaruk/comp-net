@@ -52,7 +52,7 @@ Status legend: ✅ done · 🟡 partial · ⬜ missing.
 
 Every slice goes through: **spec -> test -> code -> lint -> browser check -> commit** (the `wp-feature-flow` skill).
 
-1. A 5-10 line spec: what, for whom, done criterion, what we do not do.
+1. A spec in `docs/specs/` (template and rules there): goal, non-goals, acceptance criteria with IDs; approved by a human before code.
 2. Test first for plugin logic (Brain Monkey, `tests/Unit`). For the theme, screenshots at 1440/700/390.
 3. Code: logic -> plugin, presentation -> theme; no duplication, no raw SQL where a WP/WC API exists.
 4. `composer lint`, `composer test`, `npm run lint` are green.
@@ -76,6 +76,7 @@ order emails -> customer account -> search/compare -> SEO/Schema -> analytics.
 | Accessibility | axe through Playwright | ⬜ |
 | Performance | Lighthouse CI, queries per page, Query Monitor locally (`wp-performance` skill) | ⬜ |
 | Pre-commit hook | `.githooks/pre-commit` (lint) | ✅ |
+| Spec traceability | `scripts/check-specs.sh`, CI job `Spec traceability`: criteria of Implemented specs are referenced by tests | ✅ |
 
 ## Phase 6. Release
 

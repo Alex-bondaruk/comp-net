@@ -8,6 +8,7 @@ Online store for computer equipment: WordPress + WooCommerce, PHP 8.1+.
 - `.claude/agents` - subagents (architect, designer, theme/plugin-developer, code-reviewer, security-auditor, qa, devops, release)
 - `.claude/skills` - skills: `wp-feature-flow` (every new feature), `wp-release-check` (release), `wp-plugin-core`, `wp-classic-theme`, `wp-rest-api`, `wp-phpstan`, `wp-ops`, `wp-performance`, `wp-plugin-vetting` (before any third-party plugin); source map in `docs/skills-map.md`
 - `docs/plugins.md` - plugin registry (only listed plugins may be installed); versions pinned in `scripts/plugins.sh`
+- `docs/specs/` - feature specs (spec-driven development): no feature without an approved spec; acceptance criteria `S<NNNN>-AC<n>` are referenced by tests; `scripts/check-specs.sh` enforces it
 - `docs/lifecycle.md` - site lifecycle plan and quality gates; start every new task there
 
 ## Commands
@@ -18,6 +19,7 @@ Online store for computer equipment: WordPress + WooCommerce, PHP 8.1+.
 - `docker compose run --rm wpcli wp <cmd>` - WP-CLI
 - `composer lint` / `composer lint:fix` - PHP style; `composer test` - PHPUnit (unit, Brain Monkey); `composer phpstan` - static analysis (level 5)
 - `npm install`, `npm run lint` / `npm run format` - JS/CSS style
+- `scripts/check-specs.sh` - every criterion of an Implemented spec is referenced by a test (or marked `manual:`)
 - `npm run test:e2e` - Playwright E2E against the running local site (needs demo products; `E2E_BASE_URL` overrides the URL; first `npx playwright install chromium`)
 
 ## Rules
