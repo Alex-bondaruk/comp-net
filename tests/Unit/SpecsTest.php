@@ -1,6 +1,6 @@
 <?php
 /**
- * Тести вибору характеристик картки.
+ * Tests for the card spec selection.
  *
  * @package CompNetCore
  */
@@ -22,11 +22,11 @@ final class SpecsTest extends TestCase {
 
 	private function laptop(): array {
 		return array(
-			'cpu'      => $this->spec( 'Процесор', 'Intel Core i5' ),
-			'ram'      => $this->spec( 'Пам\'ять', '16 ГБ' ),
-			'storage'  => $this->spec( 'Накопичувач', '512 ГБ SSD' ),
-			'screen'   => $this->spec( 'Діагональ', '15.6"' ),
-			'warranty' => $this->spec( 'Гарантія', '12 місяців' ),
+			'cpu'      => $this->spec( 'Processor', 'Intel Core i5' ),
+			'ram'      => $this->spec( 'Memory', '16 GB' ),
+			'storage'  => $this->spec( 'Storage', '512 GB SSD' ),
+			'screen'   => $this->spec( 'Screen', '15.6"' ),
+			'warranty' => $this->spec( 'Warranty', '12 months' ),
 		);
 	}
 
@@ -37,25 +37,25 @@ final class SpecsTest extends TestCase {
 	public function test_full_set_keeps_four_rows_with_warranty_last(): void {
 		$rows = Specs::loop_rows( $this->laptop() );
 
-		$this->assertSame( array( 'Процесор', 'Пам\'ять', 'Накопичувач', 'Гарантія' ), $this->labels( $rows ) );
+		$this->assertSame( array( 'Processor', 'Memory', 'Storage', 'Warranty' ), $this->labels( $rows ) );
 	}
 
 	public function test_monitor_shows_screen_and_warranty(): void {
 		$rows = Specs::loop_rows(
 			array(
-				'screen'   => $this->spec( 'Діагональ', '27"' ),
-				'warranty' => $this->spec( 'Гарантія', '36 місяців' ),
+				'screen'   => $this->spec( 'Screen', '27"' ),
+				'warranty' => $this->spec( 'Warranty', '36 months' ),
 			)
 		);
 
-		$this->assertSame( array( 'Діагональ', 'Гарантія' ), $this->labels( $rows ) );
+		$this->assertSame( array( 'Screen', 'Warranty' ), $this->labels( $rows ) );
 	}
 
 	public function test_empty_values_are_skipped(): void {
 		$specs        = $this->laptop();
-		$specs['ram'] = $this->spec( 'Пам\'ять', '' );
+		$specs['ram'] = $this->spec( 'Memory', '' );
 
-		$this->assertSame( array( 'Процесор', 'Накопичувач', 'Діагональ', 'Гарантія' ), $this->labels( Specs::loop_rows( $specs ) ) );
+		$this->assertSame( array( 'Processor', 'Storage', 'Screen', 'Warranty' ), $this->labels( Specs::loop_rows( $specs ) ) );
 	}
 
 	public function test_without_warranty_uses_all_slots_for_primary(): void {
@@ -67,7 +67,7 @@ final class SpecsTest extends TestCase {
 
 	public function test_respects_max(): void {
 		$this->assertCount( 2, Specs::loop_rows( $this->laptop(), 2 ) );
-		$this->assertSame( 'Гарантія', Specs::loop_rows( $this->laptop(), 2 )[1]['label'] );
+		$this->assertSame( 'Warranty', Specs::loop_rows( $this->laptop(), 2 )[1]['label'] );
 	}
 
 	public function test_no_specs_gives_no_rows(): void {

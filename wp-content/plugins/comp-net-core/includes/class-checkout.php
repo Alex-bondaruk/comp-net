@@ -1,6 +1,6 @@
 <?php
 /**
- * Поля оформлення замовлення під українські реалії.
+ * Checkout fields adapted for Ukraine.
  *
  * @package CompNetCore
  */
@@ -10,12 +10,12 @@ namespace CompNet\Core;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Прибирає зайві поля адреси та підлаштовує обов'язковість.
+ * Removes unneeded address fields and adjusts which fields are required.
  */
 class Checkout {
 
 	/**
-	 * Підписує фільтри.
+	 * Registers the filters.
 	 *
 	 * @return void
 	 */
@@ -25,29 +25,29 @@ class Checkout {
 	}
 
 	/**
-	 * Спільні поля адреси: без компанії, другого рядка адреси, області та індексу.
+	 * Shared address fields: no company, second address line, state or postcode.
 	 *
-	 * @param array<string, array<string, mixed>> $fields Поля адреси.
+	 * @param array<string, array<string, mixed>> $fields Address fields.
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function address_fields( array $fields ): array {
 		unset( $fields['company'], $fields['address_2'], $fields['state'], $fields['postcode'] );
 
 		if ( isset( $fields['city'] ) ) {
-			$fields['city']['label'] = __( 'Місто / населений пункт', 'comp-net-core' );
+			$fields['city']['label'] = __( 'City / town', 'comp-net-core' );
 		}
 		if ( isset( $fields['address_1'] ) ) {
-			$fields['address_1']['label']       = __( 'Адреса або відділення', 'comp-net-core' );
-			$fields['address_1']['placeholder'] = __( 'Вулиця, будинок або № відділення Нової пошти', 'comp-net-core' );
+			$fields['address_1']['label']       = __( 'Address or branch', 'comp-net-core' );
+			$fields['address_1']['placeholder'] = __( 'Street, building or Nova Poshta branch number', 'comp-net-core' );
 		}
 
 		return $fields;
 	}
 
 	/**
-	 * Поля чекауту: телефон обов'язковий, нотатки замовлення лишаються.
+	 * Checkout fields: phone is required, order notes are kept.
 	 *
-	 * @param array<string, array<string, array<string, mixed>>> $fields Поля чекауту.
+	 * @param array<string, array<string, array<string, mixed>>> $fields Checkout fields.
 	 * @return array<string, array<string, array<string, mixed>>>
 	 */
 	public static function checkout_fields( array $fields ): array {

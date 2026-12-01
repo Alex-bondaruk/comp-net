@@ -1,6 +1,6 @@
 <?php
 /**
- * Базовий клас юніт-тестів: підміна функцій WordPress через Brain Monkey.
+ * Base unit test class: WordPress functions are stubbed via Brain Monkey.
  *
  * @package CompNetCore
  */

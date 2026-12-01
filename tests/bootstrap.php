@@ -1,13 +1,13 @@
 <?php
 /**
- * Bootstrap юніт-тестів: автозавантаження та константи WordPress.
+ * Unit test bootstrap: autoloading and WordPress constants.
  *
  * @package CompNetCore
  */
 
 require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 
-// Файли плагіна починаються з перевірки ABSPATH.
+// Plugin files start with an ABSPATH check.
 define( 'ABSPATH', __DIR__ . '/' );
 
 require_once dirname( __DIR__ ) . '/tests/Unit/TestCase.php';

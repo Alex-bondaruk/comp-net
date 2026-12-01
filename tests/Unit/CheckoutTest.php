@@ -1,6 +1,6 @@
 <?php
 /**
- * Тести полів оформлення замовлення.
+ * Tests for the checkout fields.
  *
  * @package CompNetCore
  */
@@ -15,13 +15,13 @@ final class CheckoutTest extends TestCase {
 
 	private function default_fields(): array {
 		return array(
-			'first_name' => array( 'label' => 'Ім\'я' ),
-			'company'    => array( 'label' => 'Компанія' ),
-			'address_1'  => array( 'label' => 'Адреса' ),
-			'address_2'  => array( 'label' => 'Адреса 2' ),
-			'city'       => array( 'label' => 'Місто' ),
-			'state'      => array( 'label' => 'Область' ),
-			'postcode'   => array( 'label' => 'Індекс' ),
+			'first_name' => array( 'label' => 'First name' ),
+			'company'    => array( 'label' => 'Company' ),
+			'address_1'  => array( 'label' => 'Address' ),
+			'address_2'  => array( 'label' => 'Address 2' ),
+			'city'       => array( 'label' => 'City' ),
+			'state'      => array( 'label' => 'State' ),
+			'postcode'   => array( 'label' => 'Postcode' ),
 		);
 	}
 
@@ -44,7 +44,7 @@ final class CheckoutTest extends TestCase {
 	public function test_address_hint_mentions_nova_poshta(): void {
 		$result = Checkout::address_fields( $this->default_fields() );
 
-		$this->assertStringContainsString( 'Нової пошти', $result['address_1']['placeholder'] );
+		$this->assertStringContainsString( 'Nova Poshta', $result['address_1']['placeholder'] );
 	}
 
 	public function test_tolerates_missing_fields(): void {

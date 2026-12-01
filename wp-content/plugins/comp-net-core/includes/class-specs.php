@@ -1,6 +1,6 @@
 <?php
 /**
- * Вибір характеристик для відображення в картці товару.
+ * Selection of specs shown in the product card.
  *
  * @package CompNetCore
  */
@@ -10,22 +10,22 @@ namespace CompNet\Core;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Обирає, які рядки показувати в таблиці характеристик картки.
+ * Chooses which rows to show in the card's spec table.
  */
 class Specs {
 
 	/**
-	 * Основні характеристики за пріоритетом (slug атрибута).
+	 * Primary specs by priority (attribute slug).
 	 */
 	public const PRIMARY = array( 'cpu', 'ram', 'storage', 'screen' );
 
 	/**
-	 * Гарантія завжди йде останньою, якщо вона заповнена.
+	 * Warranty always comes last when it is filled in.
 	 */
 	public const WARRANTY = 'warranty';
 
 	/**
-	 * Усі slug-и, значення яких потрібні для картки.
+	 * All slugs whose values the card needs.
 	 *
 	 * @return string[]
 	 */
@@ -34,11 +34,11 @@ class Specs {
 	}
 
 	/**
-	 * Повертає не більше $max рядків: спершу основні, потім гарантія.
-	 * Порожні значення пропускаються; для гарантії резервується останнє місце.
+	 * Returns at most $max rows: primary specs first, then warranty.
+	 * Empty values are skipped; the last slot is reserved for warranty.
 	 *
-	 * @param array<string, array{label: string, value: string}> $specs Характеристики товару за slug.
-	 * @param int                                                $max   Максимум рядків.
+	 * @param array<string, array{label: string, value: string}> $specs Product specs by slug.
+	 * @param int                                                $max   Maximum number of rows.
 	 * @return array<int, array{label: string, value: string}>
 	 */
 	public static function loop_rows( array $specs, int $max = 4 ): array {

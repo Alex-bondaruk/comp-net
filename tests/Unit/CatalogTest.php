@@ -1,6 +1,6 @@
 <?php
 /**
- * Тести структури каталогу.
+ * Tests for the catalog structure.
  *
  * @package CompNetCore
  */
@@ -30,11 +30,11 @@ final class CatalogTest extends TestCase {
 		);
 	}
 
-	// Окремий процес: інші тести оголошують wc_create_attribute глобально.
+	// Separate process: other tests declare wc_create_attribute globally.
 	#[RunInSeparateProcess]
 	#[PreserveGlobalState( false )]
 	public function test_seed_does_nothing_without_woocommerce(): void {
-		// wc_create_attribute не оголошена — seed має тихо вийти.
+		// wc_create_attribute is not declared - seed() must exit quietly.
 		Functions\expect( 'wp_insert_term' )->never();
 		Catalog::seed();
 		$this->addToAssertionCount( 1 );

@@ -1,6 +1,6 @@
 <?php
 /**
- * Структура каталогу: категорії та атрибути товарів.
+ * Catalog structure: product categories and attributes.
  *
  * @package CompNetCore
  */
@@ -10,49 +10,49 @@ namespace CompNet\Core;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Створює категорії й атрибути WooCommerce. Усі методи ідемпотентні.
+ * Creates WooCommerce categories and attributes. All methods are idempotent.
  */
 class Catalog {
 
 	/**
-	 * Категорії верхнього рівня: slug => назва.
+	 * Top-level categories: slug => name.
 	 *
 	 * @return array<string, string>
 	 */
 	public static function categories(): array {
 		return array(
-			'laptops'     => __( 'Ноутбуки', 'comp-net-core' ),
-			'desktops'    => __( 'Комп\'ютери', 'comp-net-core' ),
-			'components'  => __( 'Комплектуючі', 'comp-net-core' ),
-			'peripherals' => __( 'Периферія', 'comp-net-core' ),
-			'networking'  => __( 'Мережеве обладнання', 'comp-net-core' ),
+			'laptops'     => __( 'Laptops', 'comp-net-core' ),
+			'desktops'    => __( 'Desktops', 'comp-net-core' ),
+			'components'  => __( 'Components', 'comp-net-core' ),
+			'peripherals' => __( 'Peripherals', 'comp-net-core' ),
+			'networking'  => __( 'Networking equipment', 'comp-net-core' ),
 		);
 	}
 
 	/**
-	 * Атрибути для фільтрів каталогу: slug => назва.
+	 * Attributes used by catalog filters: slug => label.
 	 *
 	 * @return array<string, string>
 	 */
 	public static function attributes(): array {
 		return array(
-			'brand'    => __( 'Бренд', 'comp-net-core' ),
-			'cpu'      => __( 'Процесор', 'comp-net-core' ),
-			'ram'      => __( 'Оперативна пам\'ять', 'comp-net-core' ),
-			'storage'  => __( 'Накопичувач', 'comp-net-core' ),
-			'screen'   => __( 'Діагональ екрана', 'comp-net-core' ),
-			'warranty' => __( 'Гарантія', 'comp-net-core' ),
+			'brand'    => __( 'Brand', 'comp-net-core' ),
+			'cpu'      => __( 'Processor', 'comp-net-core' ),
+			'ram'      => __( 'RAM', 'comp-net-core' ),
+			'storage'  => __( 'Storage', 'comp-net-core' ),
+			'screen'   => __( 'Screen size', 'comp-net-core' ),
+			'warranty' => __( 'Warranty', 'comp-net-core' ),
 		);
 	}
 
 	/**
-	 * Створює відсутні категорії та атрибути.
+	 * Creates the missing categories and attributes.
 	 *
 	 * @return void
 	 */
 	public static function seed(): void {
 		if ( ! function_exists( 'wc_create_attribute' ) ) {
-			return; // WooCommerce не активний.
+			return; // WooCommerce is not active.
 		}
 
 		foreach ( self::categories() as $slug => $name ) {
