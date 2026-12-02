@@ -4,16 +4,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/plugins.sh
+. scripts/lib.sh
 
 wp() { docker compose run --rm -T wpcli wp "$@"; }
 
-wp plugin install polylang --version="$POLYLANG_VERSION" --activate
+retry 3 wp plugin install polylang --version="$POLYLANG_VERSION" --activate
 # Secure Custom Fields replaces ACF (see docs/adr/0004). Both cannot run together, so ACF is removed if present.
 if wp plugin is-installed advanced-custom-fields; then
 	wp plugin deactivate advanced-custom-fields
 	wp plugin delete advanced-custom-fields
 fi
-wp plugin install secure-custom-fields --version="$SCF_VERSION" --activate
+retry 3 wp plugin install secure-custom-fields --version="$SCF_VERSION" --activate
 wp eval-file - < scripts/setup-languages.php
 
 # Store settings: Ukraine, hryvnia, cash on delivery.
