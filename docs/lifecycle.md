@@ -31,7 +31,7 @@ Status legend: ✅ done · 🟡 partial · ⬜ missing.
 | Local: Docker (WP 7, PHP 8.3, MariaDB 11.4) | `docker compose up -d` + `scripts/install.sh` from scratch | wp-devops | ✅ |
 | Configuration as code | `scripts/configure.sh` is idempotent (run twice, no changes) | wp-devops | ✅ |
 | CI: PHPCS, PHPUnit, ESLint/Stylelint | Green `.github/workflows/ci.yml` on PRs | wp-release | ✅ |
-| Hosting choice (PHP 8.3, MariaDB, HTTPS, backups, Redis/object cache) | Owner decision; versions documented | human + wp-devops | ⬜ |
+| Hosting choice (PHP 8.3, MariaDB, HTTPS, backups, Redis/object cache) | Owner decision before the release phase; local = Docker is settled in `docs/adr/0003` | human + wp-devops | 🟡 |
 | Environments: local -> staging -> production; staging never holds production data | Separate `.env` files, no demo seeds on production | wp-devops | ⬜ |
 | Deployment: artifact from git, no manual edits on the server | Deploy script/workflow plus rollback | wp-release | ⬜ |
 | Backups of DB and `uploads` + **verified restore** | Restore test on staging every release | wp-devops | ⬜ |
@@ -98,7 +98,7 @@ restore from backup; monitoring (uptime, PHP errors, response time); personal-da
 
 1. Extend E2E to checkout (after the Nova Poshta/payment slices) and add axe accessibility checks.
 2. Mobile mockup (after the Figma limit resets) or committed mobile screenshots.
-3. ADRs: hosting, custom tables (done: `docs/adr/0001` Polylang, `0002` ACF accepted by the owner; 0001 Proposed, owner decision pending).
+3. ADRs: custom tables, production hosting (done: `docs/adr/0001` Polylang, Proposed; `0002` ACF, Accepted; `0003` local Docker Accepted, hosting postponed to before release).
 4. Deployment + backup/restore (after the hosting choice).
 5. Upgrade `@wordpress/scripts` to 35 to clear dev-tooling advisories.
 6. Raise PHPStan above level 5, one level per commit.
