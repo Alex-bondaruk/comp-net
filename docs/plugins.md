@@ -8,10 +8,10 @@ when it is a real trade-off). Pinned versions live in `scripts/plugins.sh`; upda
 |---|---|---|---|---|---|
 | WooCommerce | Store engine: catalog, cart, checkout, orders (HPOS) | 11.3.1 | GPLv3 | wordpress.org | Required. Our plugin declares HPOS compatibility. |
 | Polylang | Languages uk (default) + en | 3.9.2 | GPLv3 or later | wordpress.org | Free edition. Translating products needs the paid add-on, see `docs/adr/0001`. |
-| Advanced Custom Fields (ACF Free) | Editable structured fields (home sections, banners, extra content); required by the owner | 6.8.12 | GPLv2 or later | wordpress.org (`advanced-custom-fields`, by WP Engine) | Not the Secure Custom Fields fork. Field groups are registered in code by `comp-net-core`, see `docs/adr/0002`. |
+| Secure Custom Fields (SCF) | Editable structured fields: repeaters, flexible content, options pages, blocks (home sections, banners, site settings) | 6.9.10 | GPLv2 or later | wordpress.org (`secure-custom-fields`, by WordPress.org) | Replaces ACF, see `docs/adr/0004`. Field groups are registered in code by `comp-net-core`. Not tested yet with Polylang. |
 | comp-net-core | Our business logic: catalog, checkout fields, specs, HPOS declaration | 0.1.0 | proprietary (private) | this repo | Not published; `wp-plugin-core` skill applies. |
 
-Removed on purpose: Akismet and Hello Dolly (bundled samples, unused; deleted by `scripts/install.sh`).
+Removed on purpose: Akismet and Hello Dolly (bundled samples, unused; deleted by `scripts/install.sh`), and ACF (replaced by SCF, `docs/adr/0004`).
 
 ## Needs that are open (no plugin chosen yet)
 

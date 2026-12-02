@@ -1,6 +1,6 @@
 # ADR 0002: Custom fields with ACF
 
-- Status: **Accepted** (decided by the project owner)
+- Status: **Superseded by [ADR 0004](0004-custom-fields-scf.md)** (was: Accepted by the project owner)
 - Date: 2026-12-01
 - Owner: wp-architect
 

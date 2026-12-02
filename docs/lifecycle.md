@@ -98,7 +98,7 @@ restore from backup; monitoring (uptime, PHP errors, response time); personal-da
 
 1. Extend E2E to checkout (after the Nova Poshta/payment slices) and add axe accessibility checks.
 2. Mobile mockup (after the Figma limit resets) or committed mobile screenshots.
-3. ADRs: custom tables, production hosting (done: `docs/adr/0001` Polylang, Proposed; `0002` ACF, Accepted; `0003` local Docker Accepted, hosting postponed to before release).
+3. ADRs: custom tables, production hosting (done: `docs/adr/0001` Polylang, Proposed; `0002` ACF, superseded by `0004` Secure Custom Fields; `0003` local Docker Accepted, hosting postponed to before release).
 4. Deployment + backup/restore (after the hosting choice).
 5. Upgrade `@wordpress/scripts` to 35 to clear dev-tooling advisories.
 6. Raise PHPStan above level 5, one level per commit.
