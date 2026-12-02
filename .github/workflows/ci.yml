@@ -109,7 +109,13 @@ jobs:
       - name: Start the stack
         run: docker compose up -d --wait
       - name: Install WordPress and WooCommerce
-        run: scripts/install.sh
+        run: scripts/install.sh 2>&1 | tee /tmp/install.log
+      - name: Show the install log tail
+        if: failure()
+        run: |
+          # Surfaced as an annotation so it is readable without opening the raw log.
+          msg=$(tail -n 40 /tmp/install.log | grep -v ' Container ' | sed -e 's/%/%25/g' | awk 'BEGIN{ORS="%0A"}1')
+          echo "::error title=install-log::${msg}"
       - name: Seed demo products
         run: scripts/seed-demo.sh
       - run: npm run test:e2e
