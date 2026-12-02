@@ -25,6 +25,9 @@ wp option update woocommerce_price_thousand_sep " "
 wp option update woocommerce_price_decimal_sep ","
 wp option update woocommerce_allowed_countries "specific"
 wp option update woocommerce_specific_allowed_countries '["UA"]' --format=json
+# Fresh WooCommerce stores start in "coming soon" mode, which hides the catalog from visitors (and from E2E).
+# This script prepares development and CI stacks only; production launch is a deliberate owner action.
+wp option update woocommerce_coming_soon "no"
 wp eval '$s = (array) get_option( "woocommerce_cod_settings", array() ); $s["enabled"] = "yes"; $s["title"] = $s["title"] ?? "Оплата при отриманні"; update_option( "woocommerce_cod_settings", $s );'
 
 # Catalog: categories and attributes from the comp-net-core plugin.
